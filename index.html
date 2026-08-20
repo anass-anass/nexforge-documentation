@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NEXFORGE 1.0.0 — User Manual</title>
+  <style>
+    :root { --bg:#0b0f12; --panel:#11171b; --panel2:#172025; --line:#2a363c; --text:#edf3f5; --muted:#9aabb3; --teal:#2dd4bf; --teal2:#67e8d6; --gold:#e6b94c; --code:#091013; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.75 "Segoe UI", Inter, Arial, sans-serif; }
+    a { color:var(--teal2); text-decoration:none; }
+    a:hover { color:#fff; }
+    .shell { display:grid; grid-template-columns:310px minmax(0,1fr); min-height:100vh; }
+    .sidebar { position:sticky; top:0; height:100vh; padding:30px 24px; background:linear-gradient(180deg,#12191d 0%,#0d1215 100%); border-right:1px solid var(--line); overflow:auto; }
+    .brand { display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+    .mark { display:grid; place-items:center; width:46px; height:46px; border:1px solid #31545a; background:linear-gradient(135deg,#15383a,#0e171b); color:var(--teal); font-size:28px; font-weight:900; letter-spacing:-3px; }
+    .brand strong { display:block; font-size:18px; letter-spacing:4px; }
+    .brand small { display:block; color:var(--muted); font-size:11px; letter-spacing:1.6px; }
+    .version { margin:18px 0 22px; padding:12px 14px; border:1px solid var(--line); background:#0c1215; color:var(--muted); }
+    nav { display:flex; flex-direction:column; gap:4px; }
+    nav a { display:grid; grid-template-columns:32px 1fr; gap:8px; padding:9px 10px; color:#bbc8ce; border-left:2px solid transparent; }
+    nav a span { color:#5f747d; font:11px/1.9 Consolas, monospace; }
+    nav a:hover, nav a.active { background:#142226; border-left-color:var(--teal); color:#fff; }
+    .sidebar footer { margin-top:26px; padding-top:18px; border-top:1px solid var(--line); color:#6f8189; font-size:12px; }
+    main { min-width:0; }
+    .hero { padding:74px clamp(32px,7vw,110px) 66px; background:radial-gradient(circle at 78% 22%,rgba(45,212,191,.11),transparent 34%),linear-gradient(180deg,#12191d,#0b0f12); border-bottom:1px solid var(--line); }
+    .eyebrow { color:var(--teal); font-weight:800; letter-spacing:3px; text-transform:uppercase; font-size:12px; }
+    .hero h1 { margin:12px 0 16px; max-width:900px; font-size:clamp(38px,6vw,72px); line-height:1.04; letter-spacing:-2px; }
+    .hero p { max-width:840px; margin:0; color:#b4c2c8; font-size:19px; }
+    .workflow { display:flex; flex-wrap:wrap; gap:8px; margin-top:30px; }
+    .workflow span { padding:8px 11px; border:1px solid #275057; background:#101b1f; color:#ccf8f1; font-size:12px; font-weight:700; }
+    .manual { max-width:1480px; margin:0; padding:30px clamp(24px,6vw,82px) 100px; }
+    .chapter { scroll-margin-top:24px; padding:58px 0 70px; border-bottom:1px solid var(--line); }
+    .chapter > h1 { margin:0 0 34px; color:#fff; font-size:42px; line-height:1.15; letter-spacing:-1px; }
+    .chapter > h1::before { content:"NEXFORGE MANUAL"; display:block; margin-bottom:10px; color:var(--teal); font-size:11px; letter-spacing:3px; }
+    h2 { margin:44px 0 14px; color:#fff; font-size:25px; line-height:1.3; }
+    h3 { margin:30px 0 10px; color:#dce7ea; font-size:18px; }
+    strong { color:#fff; font-weight:750; }
+    p, li { color:#b5c2c7; }
+    ul, ol { padding-left:24px; }
+    li { margin:6px 0; }
+    table { width:100%; margin:20px 0 28px; border-collapse:collapse; background:var(--panel); }
+    th, td { padding:12px 14px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:var(--panel2); color:#fff; font-size:12px; letter-spacing:.5px; text-transform:uppercase; }
+    code { padding:2px 6px; border:1px solid #263238; background:var(--code); color:#9ff3e5; font:13px/1.5 Consolas, monospace; }
+    pre { overflow:auto; margin:18px 0 26px; padding:18px; border:1px solid var(--line); border-left:3px solid var(--teal); background:var(--code); }
+    pre code { padding:0; border:0; background:none; }
+    blockquote { margin:20px 0; padding:12px 18px; border-left:3px solid var(--gold); background:#17160f; color:#e8d9ae; }
+    .top { position:fixed; right:24px; bottom:24px; width:42px; height:42px; display:grid; place-items:center; border:1px solid #31545a; background:#132327; color:var(--teal); font-weight:900; }
+    @media (max-width:900px) { .shell { grid-template-columns:1fr; } .sidebar { position:relative; height:auto; } nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .hero { padding-top:48px; } }
+    @media print { .shell { display:block; } .sidebar, .top { display:none; } body { background:white; color:#111; font-size:11pt; } .hero { color:#111; background:white; padding:0 0 20px; } .hero h1, .chapter > h1, h2, h3, strong { color:#111; } .hero p, p, li { color:#333; } .manual { max-width:none; padding:0; } .chapter { break-before:page; border:0; } table { background:white; } th, td { border-color:#bbb; } th { background:#eee; color:#111; } code, pre { color:#111; background:#f7f7f7; } }
+  </style>
+</head>
+<body id="manual-top">
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="mark">N</div><div><strong>NEXFORGE</strong><small>ASSET PACK PREP</small></div></div>
+      <div class="version"><strong>USER MANUAL</strong><br>Version 1.0.0 · Unreal Engine 5.8</div>
+      <nav><a href="#chapter-01"><span>01</span>Getting Started</a>
+<a href="#chapter-02"><span>02</span>Pack Workspace and Scanning</a>
+<a href="#chapter-03"><span>03</span>Pack Inspector and Asset Details</a>
+<a href="#chapter-04"><span>04</span>Classification and Validation</a>
+<a href="#chapter-05"><span>05</span>Prepare Workflow</a>
+<a href="#chapter-06"><span>06</span>Issues and Readiness</a>
+<a href="#chapter-07"><span>07</span>Snapshots, Reports, and Audit</a>
+<a href="#chapter-08"><span>08</span>Settings Reference</a>
+<a href="#chapter-09"><span>09</span>Safety and Recovery</a>
+<a href="#chapter-10"><span>10</span>Troubleshooting</a>
+<a href="#chapter-11"><span>11</span>Technical Reference</a>
+<a href="#chapter-12"><span>12</span>Changelog</a></nav>
+      <footer>Complete offline product documentation.<br>Use the print command to create a paginated copy.</footer>
+    </aside>
+    <main>
+      <header class="hero">
+        <div class="eyebrow">Professional User Manual</div>
+        <h1><strong>NEXFORGE</strong><br>Asset Pack Prep</h1>
+        <p>Prepare, inspect, classify, validate, organize, compare, and report substantial Unreal Engine asset packs through one controlled Editor workflow.</p>
+        <div class="workflow"><span>SELECT PACK</span><span>SCAN</span><span>DIAGNOSE</span><span>BATCH PREPARE</span><span>VALIDATE</span><span>READY</span></div>
+      </header>
+      <article class="manual"><section class="chapter" id="chapter-01" data-title="Getting Started"><h1><strong>Getting Started</strong></h1>
+<h2><strong>1. Product Purpose</strong></h2>
+<p>NEXFORGE is designed for creators who must prepare and review large Unreal Engine asset packs with consistent technical standards. Its central principle is pack scope: the user identifies one root folder, NEXFORGE inspects only that content, and every summary, issue, preparation action, snapshot, and report refers to the same selection.</p>
+<p>The plugin separates analysis from execution. Opening the workspace and scanning a pack are observational operations. Asset changes are available only through preparation or issue-fixing workflows that show exact current and proposed values before confirmation.</p>
+<h2><strong>2. System Requirements</strong></h2>
+<ul>
+<li>Unreal Engine <strong>5.8</strong>.</li>
+<li>Windows <strong>64-bit</strong> Editor.</li>
+<li>A project that can load Editor Code Plugins.</li>
+<li>Write permission for the project when saving settings, snapshots, reports, audit entries, or modified assets.</li>
+<li>Source-control checkout or file write access for assets that will be modified.</li>
+</ul>
+<p>The plugin contains Editor modules only. It is intended for content preparation inside Unreal Editor and does not add gameplay systems to a packaged application.</p>
+<h2><strong>3. Install the Plugin</strong></h2>
+<h3><strong>3.1 Install for an engine version</strong></h3>
+<ol>
+<li>Install the NEXFORGE build that matches the project’s engine version.</li>
+<li>Launch Unreal Editor and open the intended project.</li>
+<li>Select <strong>Edit → Plugins</strong>.</li>
+<li>Search for <strong>NEXFORGE — Asset Pack Prep</strong>.</li>
+<li>Enable the plugin.</li>
+<li>Restart the Editor if Unreal requests a restart.</li>
+</ol>
+<h3><strong>3.2 Install inside one project</strong></h3>
+<ol>
+<li>Close Unreal Editor before copying the plugin.</li>
+<li>Create a <code>Plugins</code> directory beside the project’s <code>.uproject</code> file if it does not exist.</li>
+<li>Copy the entire <code>NexForge</code> directory to <code>YourProject/Plugins/NexForge/</code>.</li>
+<li>Verify that <code>NexForge.uplugin</code>, <code>Binaries</code>, <code>Config</code>, <code>Content</code>, <code>Documentation</code>, <code>Resources</code>, and <code>Source</code> remain directly beneath the <code>NexForge</code> folder.</li>
+<li>Open the project, enable the plugin, and restart the Editor if requested.</li>
+</ol>
+<p>Do not place a project inside the plugin folder. The plugin belongs either to an engine installation or to the project’s <code>Plugins</code> directory.</p>
+<h2><strong>4. Open NEXFORGE</strong></h2>
+<p>Open <strong>Tools → NEXFORGE</strong>. The NEXFORGE window is dockable, so it can remain as a tab inside the Editor layout or be moved to a separate monitor.</p>
+<p>The left navigation provides:</p>
+<ul>
+<li><strong>Dashboard</strong> for pack identity and top-level results.</li>
+<li><strong>Pack Inspector</strong> for search, filtering, sorting, and detailed asset inspection.</li>
+<li><strong>Prepare</strong> for controlled batch-operation planning.</li>
+<li><strong>Issues</strong> for diagnostic review and fix selection.</li>
+<li><strong>Snapshots</strong> for historical state and comparison.</li>
+<li><strong>Report</strong> for structured exports.</li>
+<li><strong>Settings</strong> for project policies and conventions.</li>
+</ul>
+<h2><strong>5. Create the First Pack Workspace</strong></h2>
+<ol>
+<li>Open the Dashboard.</li>
+<li>Enter a descriptive <strong>Pack Name</strong>. The name identifies the workspace in summaries, snapshots, exports, and audit records; it does not rename a content folder.</li>
+<li>Select <strong>Root Folder</strong> and choose the top-level folder that contains the pack.</li>
+<li>Confirm that the displayed path begins with <code>/Game</code> and contains only the intended pack.</li>
+<li>Select <strong>Scan Pack</strong>.</li>
+</ol>
+<p>Example:</p>
+<pre><code class="language-text">Pack Name: Industrial District
+Root Folder: /Game/IndustrialDistrict
+</code></pre>
+<p>Pack names shown in examples are illustrative. NEXFORGE works with user-selected content and contains no logic tied to a specific pack name.</p>
+<h2><strong>6. Understand the First Results</strong></h2>
+<p>After a successful scan, the Dashboard displays pack totals, inspected assets, status counts, geometry and texture summaries, scan duration, and Pack Readiness.</p>
+<ul>
+<li><strong>Ready</strong> means no active Warning or Error was produced for the asset under the current policy.</li>
+<li><strong>Warning</strong> identifies a condition that requires attention but is not configured as an Error.</li>
+<li><strong>Error</strong> identifies a condition configured at Error severity.</li>
+<li><strong>Unclassified</strong> means no unique category rule resolved the asset. The asset can still contain valid technical data.</li>
+<li><strong>Readiness</strong> is calculated from documented preparation pillars and current project settings.</li>
+</ul>
+<p>Status depends on configuration. A change to naming prefixes, required LOD count, collision policy, or severity may change the result of the next scan without changing the asset itself.</p>
+<h2><strong>7. Recommended First Review</strong></h2>
+<ol>
+<li>Open <strong>Pack Inspector</strong>.</li>
+<li>Filter <strong>Error</strong> first, then <strong>Warning</strong>.</li>
+<li>Double-click a mesh to inspect the measurements and diagnostic evidence.</li>
+<li>Review <strong>Unclassified</strong> assets and apply a manual category only when the intended family is clear.</li>
+<li>Open <strong>Settings</strong> and confirm that naming, validation, folder, and readiness policies match the project.</li>
+<li>Scan again after policy changes.</li>
+<li>Open <strong>Prepare</strong> in <strong>Analyze Only</strong> mode to review possible operations without enabling execution.</li>
+<li>Save a baseline snapshot before the first batch modification.</li>
+<li>When ready, switch to a preparation mode, select actions, review the exact change list, and confirm.</li>
+<li>Export a final report after the pack reaches the desired internal standard.</li>
+</ol>
+<h2><strong>8. Before the First Batch Operation</strong></h2>
+<p>Use source control or a project backup appropriate to the team. Confirm that affected assets are writable. Review redirector and reference considerations for rename or move actions. For visual operations such as LOD generation, collision generation, or Nanite state changes, inspect representative assets in their intended gameplay and rendering context.</p>
+<p>The action table reports whether an operation is Safe, Review Required, or Manual Only. “Safe” describes deterministic execution conditions; it does not replace user review of project intent.</p>
+<h2><strong>9. Closing and Reopening the Editor</strong></h2>
+<p>The active workspace, manual category overrides, settings, snapshots, reports, and audit information are stored through the project’s local configuration or Saved directories. Reopen <strong>Tools → NEXFORGE</strong> after restarting the Editor, confirm the active workspace, and run a fresh scan when asset contents may have changed.</p>
+<h2><strong>10. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-02">Pack Workspace and Scanning</a> to understand scope, data collection, progress, performance, and cancellation behavior.</p>
+</section>
+<section class="chapter" id="chapter-02" data-title="Pack Workspace and Scanning"><h1><strong>Pack Workspace and Scanning</strong></h1>
+<h2><strong>1. Why Pack Scope Matters</strong></h2>
+<p>NEXFORGE treats a pack as a project sub-tree rather than as an arbitrary selection of open assets. The root folder creates a stable boundary for scanning, totals, classification, validation, preparation, snapshots, and reports. This prevents assets from another product, test map, developer folder, or unrelated library from appearing in the pack result.</p>
+<p>The selected root is recursive. Choosing <code>/Game/UrbanPack</code> includes assets directly inside that folder and assets in all of its subfolders. Choosing <code>/Game</code> includes the entire project and should be reserved for projects that contain only the intended pack.</p>
+<h2><strong>2. Workspace Fields</strong></h2>
+<h3><strong>2.1 Pack Name</strong></h3>
+<p>The Pack Name is a human-readable identifier used by the Dashboard, report headers, snapshot history, and audit entries. It does not change package paths and does not rename assets.</p>
+<p>Use a stable name that will remain recognizable to reviewers. Avoid temporary labels such as <code>Test</code> when snapshots or exported reports will be retained.</p>
+<h3><strong>2.2 Root Folder</strong></h3>
+<p>The Root Folder must be a valid Unreal content path beginning with <code>/Game</code>. Select the narrowest folder that contains the complete pack.</p>
+<p>Good scope:</p>
+<pre><code class="language-text">/Game/UrbanEnvironment
+</code></pre>
+<p>Overly broad scope:</p>
+<pre><code class="language-text">/Game
+</code></pre>
+<p>Incomplete scope:</p>
+<pre><code class="language-text">/Game/UrbanEnvironment/Meshes/Props
+</code></pre>
+<p>The incomplete example is valid only when the user intentionally wants to analyze that sub-pack. It will not include materials, textures, maps, or meshes located outside the selected branch.</p>
+<h2><strong>3. Starting a Scan</strong></h2>
+<p>Select <strong>Scan Pack</strong> after confirming the workspace. NEXFORGE performs the scan in a defined sequence:</p>
+<ol>
+<li>Validate the workspace and root folder.</li>
+<li>Query the Asset Registry recursively beneath the root.</li>
+<li>Exclude configured ignored folders.</li>
+<li>Count all registry assets in scope.</li>
+<li>Detect supported technical types.</li>
+<li>Classify supported assets from name and path rules.</li>
+<li>Retrieve technical metadata and load an asset only when required information is not available from lightweight registry data.</li>
+<li>Apply validation rules and severities.</li>
+<li>Calculate readiness pillars and pack totals.</li>
+<li>Refresh Dashboard, Inspector, Issues, Prepare, Snapshots, and Report state.</li>
+</ol>
+<p>The scan is observational. It does not rename, move, delete, save, or rebuild assets.</p>
+<h2><strong>4. Assets Included in Totals</strong></h2>
+<p><strong>Total Assets</strong> includes registry assets found inside the root after ignored-folder rules. This can include assets that are not deeply inspected.</p>
+<p><strong>Inspected Assets</strong> includes supported technical types for which NEXFORGE creates a detailed record. Version 1.0.0 recognizes:</p>
+<ul>
+<li>Static Mesh</li>
+<li>Skeletal Mesh</li>
+<li>Skeleton</li>
+<li>Animation Sequence</li>
+<li>Animation Montage</li>
+<li>Blend Space</li>
+<li>Physics Asset</li>
+<li>Control Rig</li>
+<li>IK Rig</li>
+<li>IK Retargeter</li>
+</ul>
+<p>Static Mesh preparation is the most complete operational workflow in this release. Other supported types contribute classification, naming, reference, profile, and validation information when those fields are available. Unsupported types remain part of pack inventory totals but are not given fabricated technical measurements.</p>
+<h2><strong>5. Registry-First Performance Strategy</strong></h2>
+<p>The Asset Registry can provide identity, type, package path, and selected tags without fully loading each asset. NEXFORGE uses that lightweight information first. Asset loading is reserved for data such as exact mesh geometry, material-slot contents, texture references, collision primitives, or other fields that require Editor object access.</p>
+<p>This strategy is important for packs containing hundreds of assets because full object loading can increase scan time and memory pressure. Actual duration still depends on cache state, storage speed, asset complexity, derived data, and whether required assets are already loaded.</p>
+<h2><strong>6. Progress and Cancellation</strong></h2>
+<p>Long work displays progress through Unreal Editor. Cancellation is offered when the current stage can stop without leaving a partial modification. Because scanning is read-only, cancellation discards the incomplete result and preserves the last complete workspace state where applicable.</p>
+<p>Do not terminate the Editor process to cancel a scan. Use the provided cancellation control and allow the current item to complete.</p>
+<h2><strong>7. Scan Completion States</strong></h2>
+<h3><strong>7.1 Successful scan</strong></h3>
+<p>The header reports completion, the Dashboard contains non-stale totals, and the Inspector displays the supported asset records.</p>
+<h3><strong>7.2 Empty result</strong></h3>
+<p>An empty result can mean the selected folder contains no assets, contains only ignored folders, or does not contain supported inspectable types. Confirm the root in the Content Browser and review ignored-folder settings.</p>
+<h3><strong>7.3 Partial metadata</strong></h3>
+<p>An asset can be present while a technical field reports unavailable or not applicable. This does not mean NEXFORGE guessed a value. Open the detailed record to see whether the asset type does not expose the measurement, the asset could not load, or the metadata could not be obtained reliably.</p>
+<h3><strong>7.4 Scan failure</strong></h3>
+<p>Workspace validation, registry access, or asset loading may fail. Review the visible message and the Unreal Output Log under the NEXFORGE category. Correct the path, file availability, or project state, then scan again.</p>
+<h2><strong>8. Ignored Folders</strong></h2>
+<p>Ignored folder names are configured in Settings and project configuration. Typical entries include developer-only or collection-oriented locations that should not contribute to commercial pack review.</p>
+<p>An ignored name applies to matching folder segments. After changing ignored folders, rescan so the inventory, readiness, issues, and preparation plan are rebuilt from the new scope.</p>
+<h2><strong>9. Working with Multiple Packs</strong></h2>
+<p>One plugin installation can analyze multiple packs in the same project. Change the Pack Name and Root Folder, then scan the newly selected content. Reports and snapshots use workspace identity and path information to keep histories understandable.</p>
+<p>When packs exist in different Unreal projects, enable NEXFORGE for each project or install it for the matching engine version. The NEXFORGE window operates on the project currently open in Unreal Editor.</p>
+<h2><strong>10. Keeping Results Current</strong></h2>
+<p>NEXFORGE refreshes its state after confirmed preparation operations. A fresh scan is recommended when assets are imported, deleted, renamed, moved, or modified by another Editor tool, another user, source-control synchronization, or an external process.</p>
+<p>Use a fresh scan before producing a final report or snapshot intended as a formal review record.</p>
+<h2><strong>11. Scan Review Checklist</strong></h2>
+<ul>
+<li>Confirm the pack name describes the intended product.</li>
+<li>Confirm the root begins at the correct <code>/Game</code> folder.</li>
+<li>Confirm ignored folders match project policy.</li>
+<li>Confirm total assets are plausible compared with the Content Browser.</li>
+<li>Confirm supported meshes appear in Pack Inspector.</li>
+<li>Open at least one representative mesh and verify geometry, materials, collision, LOD, and texture data.</li>
+<li>Investigate unavailable metadata rather than treating it as zero.</li>
+<li>Save a baseline snapshot before the first confirmed batch change.</li>
+</ul>
+<h2><strong>12. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-03">Pack Inspector and Asset Details</a>.</p>
+</section>
+<section class="chapter" id="chapter-03" data-title="Pack Inspector and Asset Details"><h1><strong>Pack Inspector and Asset Details</strong></h1>
+<h2><strong>1. Inspector Purpose</strong></h2>
+<p>Pack Inspector is the principal analysis surface for comparing many assets at once. It combines compact columns with search, sorting, status filters, technical filters, and a detailed record for supported meshes.</p>
+<p>The table reflects the latest completed scan and current validation settings. It is not an independent cache: when the pack state is refreshed after a preparation operation, the affected values and statuses are rebuilt.</p>
+<h2><strong>2. Search</strong></h2>
+<p>The search field narrows visible records using asset identity and available classification or path text. Use it to locate a known object, isolate a naming family, or review a folder subset.</p>
+<p>Examples:</p>
+<pre><code class="language-text">Door
+/Meshes/Architecture
+SM_Prop
+Vehicle
+</code></pre>
+<p>Search does not change the scan or readiness calculation. It changes only the visible table rows.</p>
+<h2><strong>3. Sorting</strong></h2>
+<p>Select a sortable column header to order the table. Select it again to reverse the order. Sorting helps identify extremes such as the largest triangle counts, assets with the most material slots, the smallest LOD counts, or status groups.</p>
+<p>When numeric metadata is unavailable, it is displayed as unavailable rather than converted into a misleading zero. Interpret these rows separately from true zero-value data.</p>
+<h2><strong>4. Filters</strong></h2>
+<p>The Inspector provides focused views for common review tasks:</p>
+<ul>
+<li><strong>Ready</strong> — Assets with no active Warning or Error.</li>
+<li><strong>Warning</strong> — Assets with at least one active Warning and no Error.</li>
+<li><strong>Error</strong> — Assets with at least one active Error.</li>
+<li><strong>Missing Collision</strong> — Static Meshes that fail the configured collision rule.</li>
+<li><strong>Missing Material</strong> — Meshes with no valid material assignment or an empty slot according to validation.</li>
+<li><strong>Missing LOD</strong> — Static Meshes below the current LOD policy when no accepted alternative satisfies the rule.</li>
+<li><strong>Naming Issue</strong> — Assets whose type-specific prefix does not match the configured convention.</li>
+<li><strong>Nanite Disabled</strong> — Static Meshes whose current Nanite state is disabled. Whether this creates a Warning depends on policy.</li>
+<li><strong>Unclassified</strong> — Assets without a unique resolved category.</li>
+</ul>
+<p>A filter reports a subset of the same completed scan. It does not apply or remove validation rules.</p>
+<h2><strong>5. Table Columns</strong></h2>
+<h3><strong>5.1 Asset</strong></h3>
+<p>Displays the Unreal asset name and allows selection. The name is the object identity, not the display label of an Actor instance in a level.</p>
+<h3><strong>5.2 Type and Category</strong></h3>
+<p>Shows the detected technical type and the current deterministic or manual category. Manual classification takes precedence until the override is removed.</p>
+<h3><strong>5.3 Path</strong></h3>
+<p>Shows the package folder beneath <code>/Game</code>. Use this column to detect assets stored outside the intended pack structure.</p>
+<h3><strong>5.4 Triangles and Vertices</strong></h3>
+<p>Reports geometry measurements available for the inspected mesh. These values describe the retrieved mesh data and may differ by LOD or Nanite representation. Open Asset Details to distinguish source, LOD, and Nanite-related fields when available.</p>
+<h3><strong>5.5 Materials</strong></h3>
+<p>Reports material-slot count and contributes to missing-material diagnostics. A positive slot count does not guarantee every slot contains the intended artistic material; NEXFORGE reports assignment state, while artistic correctness remains a content decision.</p>
+<h3><strong>5.6 Collision</strong></h3>
+<p>Reports whether collision data is present and, for Static Meshes, may include simple primitive counts, collision sections, and complexity details in the asset view.</p>
+<h3><strong>5.7 LOD</strong></h3>
+<p>Reports the detected LOD count. The current policy determines whether that value is sufficient.</p>
+<h3><strong>5.8 Nanite</strong></h3>
+<p>Reports the current Nanite setting where applicable. The field is technical state, not a universal recommendation.</p>
+<h3><strong>5.9 Dimensions</strong></h3>
+<p>Reports mesh bounding dimensions using Unreal units. Dimensions help reveal import-scale anomalies but do not determine intended real-world size automatically.</p>
+<h3><strong>5.10 Naming</strong></h3>
+<p>Reports whether the asset begins with the prefix configured for its technical type.</p>
+<h3><strong>5.11 Status</strong></h3>
+<p>Displays Ready, Warning, or Error from the highest active severity on the record. Open details or Issues to see every diagnostic; one status cell can represent multiple findings.</p>
+<h2><strong>6. Opening Asset Details</strong></h2>
+<p>Double-click a supported mesh row to open its detailed record. The detail view is designed to explain both what the asset contains and why its current status was assigned.</p>
+<p>If double-clicking does not open details, confirm that the row is a supported mesh type and that the scan produced a valid record. See <a href="#chapter-10">Troubleshooting</a> for further checks.</p>
+<h2><strong>7. Thumbnail and Identity</strong></h2>
+<p>The detail header displays the asset thumbnail when Unreal can provide one. It also identifies the asset name, technical type, category, domain, role, object path, and current status.</p>
+<p>A missing thumbnail does not by itself indicate invalid geometry. The thumbnail may be unavailable, not generated, or not cached. Use the technical fields and the native asset editor for final visual inspection.</p>
+<h2><strong>8. Geometry Information</strong></h2>
+<p>Depending on technical type and available metadata, the geometry section can include:</p>
+<ul>
+<li>triangle count;</li>
+<li>vertex count;</li>
+<li>Nanite triangle and vertex measurements;</li>
+<li>LOD count;</li>
+<li>minimum LOD setting;</li>
+<li>UV channel count;</li>
+<li>dimensions;</li>
+<li>estimated compressed size;</li>
+<li>bone count for skeletal data;</li>
+<li>body count for a Physics Asset.</li>
+</ul>
+<p>Unavailable values remain identified as unavailable. NEXFORGE does not substitute guessed measurements.</p>
+<h2><strong>9. Materials and Textures</strong></h2>
+<p>The materials section lists slots and detects empty assignments. Referenced textures are traced from available material relationships and can display:</p>
+<ul>
+<li>texture asset name and path;</li>
+<li>width and height;</li>
+<li>pixel format;</li>
+<li>compression setting;</li>
+<li>mip count;</li>
+<li>sRGB state.</li>
+</ul>
+<p>Texture resolution is shown per referenced texture rather than reduced to one ambiguous pack value. Dashboard texture counts summarize references or discovered texture assets according to the current scan data; the detail page is the correct place to assess a specific mesh.</p>
+<p>Dynamic or procedurally resolved material relationships may not expose every runtime texture reference in Editor metadata. Treat the list as the reliably discoverable reference set.</p>
+<h2><strong>10. Collision, LOD, and Nanite</strong></h2>
+<p>For Static Meshes, the detail page connects validation to the underlying values:</p>
+<ul>
+<li>simple collision primitive count;</li>
+<li>collision section count when available;</li>
+<li>collision complexity;</li>
+<li>LOD count;</li>
+<li>minimum LOD;</li>
+<li>Nanite enabled or disabled;</li>
+<li>applicable geometry measurements.</li>
+</ul>
+<p>Use the native Static Mesh Editor to judge collision fit, LOD appearance, transition behavior, and Nanite suitability in context.</p>
+<h2><strong>11. Classification Evidence</strong></h2>
+<p>The classification section shows the resolved domain, category, role, matched keyword, match source, match count, and ambiguity state. This makes the result explainable. If the category is incorrect, apply a manual override or improve the configured vocabulary, then rescan.</p>
+<h2><strong>12. Validation Diagnostics</strong></h2>
+<p>Each diagnostic includes:</p>
+<ul>
+<li><strong>Rule</strong> — Stable rule identifier.</li>
+<li><strong>Problem</strong> — Human-readable finding.</li>
+<li><strong>Detected Value</strong> — What NEXFORGE measured or observed.</li>
+<li><strong>Expected Value</strong> — What the active policy requires.</li>
+<li><strong>Suggested Solution</strong> — Recommended next step.</li>
+<li><strong>Severity</strong> — Warning or Error.</li>
+<li><strong>Fixability</strong> — Automatic, confirmation-required, guided, manual, or informational.</li>
+</ul>
+<p>This record is the source of truth for understanding a non-ready status. Do not infer the cause solely from the color or summary count.</p>
+<h2><strong>13. Recommended Inspection Method</strong></h2>
+<ol>
+<li>Sort by Status.</li>
+<li>Review Error rows.</li>
+<li>Open details and verify the exact rule values.</li>
+<li>Review Warning rows by filter family.</li>
+<li>Sort geometry columns to identify outliers.</li>
+<li>Review high material-slot counts and large texture resolutions.</li>
+<li>Verify collision and LOD visually on representative gameplay assets.</li>
+<li>Review Unclassified and ambiguous items.</li>
+<li>Open Prepare only after the diagnostic cause is understood.</li>
+</ol>
+<h2><strong>14. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-04">Classification and Validation</a>.</p>
+</section>
+<section class="chapter" id="chapter-04" data-title="Classification and Validation"><h1><strong>Classification and Validation</strong></h1>
+<h2><strong>1. Two Separate Systems</strong></h2>
+<p>Classification and validation answer different questions.</p>
+<p><strong>Classification</strong> identifies what kind of content an asset most likely represents from explicit naming and folder evidence. <strong>Validation</strong> compares technical data with project policy and produces Ready, Warning, or Error results.</p>
+<p>An asset can be technically valid but unclassified. An asset can also be correctly classified and still fail naming, material, collision, LOD, skeleton, animation, or metadata rules.</p>
+<h2><strong>2. Deterministic Classification Inputs</strong></h2>
+<p>The classifier uses configured, reviewable inputs:</p>
+<ul>
+<li>asset name;</li>
+<li>package folder path;</li>
+<li>technical asset type;</li>
+<li>prefixes and suffixes contained in normalized tokens;</li>
+<li>category keyword families;</li>
+<li>explicit rule priority;</li>
+<li>stored manual override.</li>
+</ul>
+<p>The result contains the matched keyword, whether it came from the name or path, the number of relevant matches, and an explanation. The same inputs and settings produce the same result.</p>
+<h2><strong>3. Domains, Categories, Roles, and Technical Types</strong></h2>
+<h3><strong>3.1 Domains</strong></h3>
+<p>Domains provide broad organization:</p>
+<ul>
+<li>Environment</li>
+<li>Character</li>
+<li>Creature</li>
+<li>Vehicle</li>
+<li>Weapon</li>
+<li>Props</li>
+<li>Animation</li>
+<li>Other</li>
+</ul>
+<h3><strong>3.2 Categories</strong></h3>
+<p>Version 1.0.0 includes:</p>
+<ul>
+<li>Architecture, Wall, Floor, Ceiling, Door, Window, Stair, Pillar, Furniture, Prop, Decoration, Structure</li>
+<li>Character, Clothing, Hair, Body Part</li>
+<li>Creature, Animal</li>
+<li>Vehicle, Vehicle Part</li>
+<li>Weapon, Weapon Part, Projectile</li>
+<li>Equipment, Tool, Container, Food, Electronics, Nature</li>
+<li>Animation, Rig, Other</li>
+</ul>
+<h3><strong>3.3 Roles</strong></h3>
+<p>Roles add workflow context such as Primary Asset, Modular Piece, Set Dressing, Rig, Animation, Physics, Utility, or Unspecified.</p>
+<h3><strong>3.4 Technical types</strong></h3>
+<p>The technical type comes from the Unreal asset class, not from name keywords. Recognized types include Static Mesh, Skeletal Mesh, Skeleton, Animation Sequence, Animation Montage, Blend Space, Physics Asset, Control Rig, IK Rig, and IK Retargeter.</p>
+<h2><strong>4. Match Resolution</strong></h2>
+<p>Rules are evaluated against normalized asset-name and folder-path text. Higher-priority and more specific evidence is used to resolve the category. If no configured keyword matches, the category becomes Other and an Unclassified diagnostic can be produced. If competing evidence cannot be resolved uniquely, the result is marked ambiguous.</p>
+<p>Folder vocabulary is valuable when individual names are abbreviated. Asset-name vocabulary is valuable when a folder contains a mixed set. Use both, but avoid placing broad words in multiple unrelated categories.</p>
+<h2><strong>5. Manual Category Overrides</strong></h2>
+<p>When a category is incorrect:</p>
+<ol>
+<li>Select the asset in Pack Inspector.</li>
+<li>Choose the intended category through the category control.</li>
+<li>Confirm the manual designation.</li>
+<li>Verify that the record identifies the category as manual.</li>
+</ol>
+<p>Manual overrides are stored by object path and take precedence over automatic classification. If an asset is renamed or moved outside NEXFORGE, the old object-path override may no longer match. Review overrides after major reorganization.</p>
+<p>Use a manual override for an exception. Update category keywords when a naming pattern applies to many assets.</p>
+<h2><strong>6. Validation Profiles</strong></h2>
+<p>Profiles allow rules to be applied according to content purpose rather than treating every asset identically. Available profiles include Environment, Character, Creature, Vehicle, Weapon, Props, Animation, Mixed, and Custom.</p>
+<p>Static Mesh rules cover naming, geometry availability, material assignment, collision, LOD, Nanite information, classification, and metadata. Skeletal and animation-related records can expose skeleton references, Physics Asset references, bone counts, animation frames, duration, or preview meshes where relevant and available.</p>
+<p>The preparation operations in version 1.0.0 are most complete for Static Mesh assets. A diagnostic for another technical type should not be interpreted as permission for an unsupported automatic edit.</p>
+<h2><strong>7. Diagnostic Anatomy</strong></h2>
+<p>Every diagnostic is intended to answer six questions:</p>
+<ol>
+<li><strong>Which rule fired?</strong> — Rule identifier.</li>
+<li><strong>What is wrong?</strong> — Problem statement.</li>
+<li><strong>What was found?</strong> — Detected value.</li>
+<li><strong>What is required?</strong> — Expected value.</li>
+<li><strong>What should the user do?</strong> — Suggested solution.</li>
+<li><strong>Can NEXFORGE perform it?</strong> — Fixability and preparation operation, when supported.</li>
+</ol>
+<p>Example:</p>
+<pre><code class="language-text">Rule: LOD.MinimumCount
+Problem: LOD count is below policy
+Detected: 1 LOD; Nanite disabled
+Expected: At least 2 LODs, or Nanite enabled
+Solution: Review Nanite suitability or generate a controlled LOD chain
+Fixability: Guided Fix
+</code></pre>
+<h2><strong>8. Status Resolution</strong></h2>
+<p>An asset status is the highest active severity among its diagnostics:</p>
+<ul>
+<li>no active diagnostic → <strong>Ready</strong>;</li>
+<li>one or more Warnings and no Error → <strong>Warning</strong>;</li>
+<li>one or more Errors → <strong>Error</strong>.</li>
+</ul>
+<p>An Error does not hide other findings. Open the asset detail or Issues page to review the complete list.</p>
+<h2><strong>9. Configurable Severities</strong></h2>
+<p>The project can configure severity for key rules, including:</p>
+<ul>
+<li>naming mismatch;</li>
+<li>unclassified result;</li>
+<li>missing material;</li>
+<li>missing collision;</li>
+<li>missing LOD;</li>
+<li>Nanite disabled.</li>
+</ul>
+<p>Severity changes affect status counts and the Validation pillar. Establish severity policy before comparing readiness across versions of a pack.</p>
+<h2><strong>10. Core Rule Families</strong></h2>
+<h3><strong>10.1 Naming</strong></h3>
+<p>Compares the asset name with the prefix configured for its technical type. The detected value is the current name; the expected value identifies the required prefix.</p>
+<h3><strong>10.2 Classification</strong></h3>
+<p>Reports no match or ambiguous evidence. The solution is to improve vocabulary or apply a manual category.</p>
+<h3><strong>10.3 Geometry and metadata</strong></h3>
+<p>Reports empty geometry or required technical metadata that could not be obtained. A missing value is not silently treated as passing data.</p>
+<h3><strong>10.4 Materials</strong></h3>
+<p>Reports missing or empty material assignments for applicable mesh types. The intended replacement material remains a user decision.</p>
+<h3><strong>10.5 Collision</strong></h3>
+<p>Reports missing collision for applicable Static Meshes when collision validation is enabled.</p>
+<h3><strong>10.6 LOD</strong></h3>
+<p>Compares detected LOD count with policy and accepted Nanite state. The diagnostic includes both values so the user understands the condition.</p>
+<h3><strong>10.7 Skeletal references</strong></h3>
+<p>Reports missing required skeleton references and optional Physics Asset expectations according to profile and policy.</p>
+<h3><strong>10.8 Animation data</strong></h3>
+<p>Reports empty animation data or missing preview context when applicable and reliably detectable.</p>
+<h2><strong>11. Improving Classification Quality</strong></h2>
+<ul>
+<li>Prefer distinctive nouns over broad adjectives.</li>
+<li>Include singular and plural variants when both occur in production names.</li>
+<li>Add project abbreviations only when their meaning is stable.</li>
+<li>Avoid using the same broad token in competing categories.</li>
+<li>Use folder names to strengthen families with short asset names.</li>
+<li>Review ambiguous matches after each vocabulary change.</li>
+<li>Keep manual overrides for genuine exceptions.</li>
+</ul>
+<h2><strong>12. Validation Review Checklist</strong></h2>
+<ul>
+<li>Verify the rule identifier.</li>
+<li>Compare detected and expected values.</li>
+<li>Confirm the rule applies to the asset’s intended use.</li>
+<li>Check the configured severity.</li>
+<li>Read fixability and risk before opening Prepare.</li>
+<li>Use the native asset editor for artistic and gameplay judgment.</li>
+<li>Rescan after changing policy.</li>
+</ul>
+<h2><strong>13. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-05">Prepare Workflow</a>.</p>
+</section>
+<section class="chapter" id="chapter-05" data-title="Prepare Workflow"><h1><strong>Prepare Workflow</strong></h1>
+<h2><strong>1. Purpose of Prepare</strong></h2>
+<p>Prepare converts validated findings into a controlled action plan. It is not a background cleanup process. Plan construction is read-only; execution becomes possible only when the selected mode, row state, risk, fixability, and confirmation requirements allow it.</p>
+<p>The page is structured around three stages:</p>
+<p><strong>Select → Review Plan → Execute</strong></p>
+<h2><strong>2. Preparation Modes</strong></h2>
+<h3><strong>2.1 Analyze Only</strong></h3>
+<p>Analyze Only builds and displays possible actions but prevents execution. Use it for audits, demonstrations, initial policy tuning, or any situation in which assets must remain untouched.</p>
+<h3><strong>2.2 Guided Preparation</strong></h3>
+<p>Guided Preparation builds the complete plan and requires explicit row selection. Safe and Review Required actions can be chosen when executable. Manual Only rows remain non-executable.</p>
+<p>This is the recommended default for mixed packs because it lets the user approve each technical and organizational decision.</p>
+<h3><strong>2.3 Prepare All Safe Fixes</strong></h3>
+<p>Prepare All Safe Fixes selects only executable actions classified as Safe and free from detected target conflicts. Review Required actions remain unselected, and Manual Only actions cannot execute.</p>
+<p>Use this mode to accelerate deterministic corrections such as non-conflicting naming changes. Always inspect the final selection and proposed values before confirmation.</p>
+<h2><strong>3. Plan Columns</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Selection</strong></td>
+<td>Indicates whether the action will be included in the next confirmation.</td>
+</tr>
+<tr>
+<td><strong>Asset</strong></td>
+<td>Identifies the affected asset.</td>
+</tr>
+<tr>
+<td><strong>Problem</strong></td>
+<td>Explains why the action was proposed.</td>
+</tr>
+<tr>
+<td><strong>Current Value</strong></td>
+<td>Shows the value observed during plan construction.</td>
+</tr>
+<tr>
+<td><strong>Proposed Value</strong></td>
+<td>Shows the exact intended result.</td>
+</tr>
+<tr>
+<td><strong>Operation</strong></td>
+<td>Names the Editor action to request.</td>
+</tr>
+<tr>
+<td><strong>Risk Level</strong></td>
+<td>Safe, Review Required, or Manual Only.</td>
+</tr>
+<tr>
+<td><strong>Fixability</strong></td>
+<td>Describes whether execution is automatic, confirmation-based, guided, or manual.</td>
+</tr>
+<tr>
+<td><strong>Undo</strong></td>
+<td>Reports whether NEXFORGE can provide transaction support for the operation.</td>
+</tr>
+<tr>
+<td><strong>Result</strong></td>
+<td>Pending, Succeeded, Failed, Skipped, or Cancelled.</td>
+</tr>
+</tbody></table>
+<p>Use search to locate an asset, problem, operation, current value, or proposed value. Selection helpers can select eligible Safe rows or clear the selection.</p>
+<h2><strong>4. Naming Actions</strong></h2>
+<p>Naming rules map technical asset classes to prefixes such as <code>SM_</code>, <code>SK_</code>, <code>M_</code>, <code>MI_</code>, <code>T_</code>, <code>BP_</code>, and <code>MAP_</code>. The map is configurable.</p>
+<p>When the current asset name does not begin with the expected prefix, NEXFORGE proposes a cleaned name. Plan construction also checks whether the proposed object path already exists or conflicts with another planned target. Conflicting rows become Manual Only and contain an explanation.</p>
+<p>Before executing naming actions:</p>
+<ul>
+<li>verify the asset type and proposed prefix;</li>
+<li>confirm the cleaned base name remains descriptive;</li>
+<li>review references and source-control state;</li>
+<li>resolve duplicate targets manually;</li>
+<li>confirm that case-sensitive naming policy is intentional.</li>
+</ul>
+<p>Rename and move actions use Unreal Asset Tools. The plan reports their Undo status accurately; users should not assume transaction support where the row does not promise it.</p>
+<h2><strong>5. Organization Actions</strong></h2>
+<p>Organization policy maps technical types to folders relative to the active pack root. Typical destinations include:</p>
+<pre><code class="language-text">Meshes/
+Materials/
+Textures/
+Blueprints/
+Maps/
+</code></pre>
+<p>Each proposed move displays:</p>
+<pre><code class="language-text">Current Path → Proposed Path
+</code></pre>
+<p>Folder moves are Review Required because organization affects team conventions, references, redirectors, and source control. NEXFORGE does not move an asset during scan or plan construction.</p>
+<p>Review the complete move set before execution. A material shared by multiple packs may intentionally remain outside the selected root; such a decision should be handled manually rather than forced into the pack.</p>
+<h2><strong>6. Nanite Actions</strong></h2>
+<p>For applicable Static Meshes, the plan can offer <strong>Enable Nanite</strong> or <strong>Disable Nanite</strong> according to the requested direction. Both operations are Review Required because suitability depends on project targets, rendering design, material use, deformation requirements, and performance goals.</p>
+<p>NEXFORGE exposes state and execution; it does not claim that one Nanite setting is correct for every mesh.</p>
+<p>After execution, the plugin checks the Editor subsystem’s resulting setting and saves the asset. A setting that does not persist is reported as a failure.</p>
+<h2><strong>7. Simple Collision Actions</strong></h2>
+<p>When collision validation is enabled and a Static Mesh has no detected simple collision, NEXFORGE can propose generation using the configured shape.</p>
+<p>The action is Review Required. At execution time, NEXFORGE checks the current simple collision count again. If collision already exists, the row is skipped to avoid replacing authored work.</p>
+<p>Generated simple collision is a starting point. Open representative assets in the Static Mesh Editor and verify coverage, walkable spaces, openings, gameplay interaction, and simulation behavior.</p>
+<h2><strong>8. LOD Actions</strong></h2>
+<p>If a Static Mesh is below the required LOD policy, NEXFORGE can propose a controlled LOD chain using the configured target count and reduction preset. The exact current count and proposed target appear in the row.</p>
+<p>LOD generation is Review Required. Execution is guarded so a developed multi-LOD chain is not silently replaced. If the mesh state no longer matches safe prerequisites, the operation fails or skips with an explanation.</p>
+<p>Inspect generated LODs for silhouette loss, shading changes, UV behavior, material transitions, screen-size transitions, and project performance. A numeric reduction preset cannot determine acceptable visual quality for every asset.</p>
+<h2><strong>9. Manual Material Review</strong></h2>
+<p>A missing or empty material slot can be diagnosed, but the intended material cannot be selected from technical metadata alone. These rows are Manual Only and direct the user to assign the correct material in the appropriate asset editor.</p>
+<p>After manual correction, save the asset and run a fresh scan so the issue and readiness state can update.</p>
+<h2><strong>10. Exact-Change Preview</strong></h2>
+<p>Select <strong>Review &amp; Execute Selected</strong> only after the intended rows are checked. The confirmation dialog lists the requested changes with asset, problem, current value, proposed value, operation, risk, and Undo support.</p>
+<p>Read the full preview. Confirmation authorizes only the listed operations. Closing or declining the dialog leaves assets unchanged.</p>
+<h2><strong>11. Execution Lifecycle</strong></h2>
+<p>For each selected action, NEXFORGE:</p>
+<ol>
+<li>validates that the row remains executable;</li>
+<li>retrieves the current asset;</li>
+<li>rechecks operation-specific preconditions;</li>
+<li>requests the Editor operation;</li>
+<li>verifies the resulting state when supported;</li>
+<li>saves the affected asset;</li>
+<li>records Succeeded, Failed, Skipped, or Cancelled;</li>
+<li>writes operational details to the log and audit history;</li>
+<li>refreshes current pack state after the batch.</li>
+</ol>
+<p>A row is not reported as Succeeded when the asset could not be saved. If a change occurred in memory but save failed, the result explains that the asset remains dirty.</p>
+<h2><strong>12. Progress, Cancellation, and Partial Failure</strong></h2>
+<p>Large batches display progress. Cancellation is honored when the current operation can finish safely; completed rows remain completed, the current row reaches a defined result, and remaining rows are marked appropriately.</p>
+<p>If action 73 of 150 fails, NEXFORGE records that row as Failed and continues or stops according to the safe execution path. It does not convert the entire batch into an unexplained success. Review the result column and summary counts after every batch.</p>
+<h2><strong>13. Immediate Refresh</strong></h2>
+<p>After execution, current scan-derived views are refreshed so changed names, paths, Nanite states, collision, LOD counts, issues, and readiness can update without requiring the user to press a separate refresh button for each operation.</p>
+<p>If a third-party tool modifies assets at the same time, run a complete new scan before the final report.</p>
+<h2><strong>14. Undo and Recovery</strong></h2>
+<p>Nanite, simple collision, and controlled LOD operations use Unreal transactions where supported and display Undo support in the plan. Rename and move operations do not promise the same transaction behavior. Use source control or a backup as the primary recovery mechanism for commercial production work.</p>
+<h2><strong>15. Pre-Execution Checklist</strong></h2>
+<ul>
+<li>Save unrelated work.</li>
+<li>Confirm the correct workspace root.</li>
+<li>Confirm project settings and validation policy.</li>
+<li>Ensure assets are writable or checked out.</li>
+<li>Review every selected row.</li>
+<li>Resolve name and destination conflicts.</li>
+<li>Inspect Review Required actions individually.</li>
+<li>Confirm the operation’s Undo field.</li>
+<li>Keep a source-control checkpoint or project backup.</li>
+</ul>
+<h2><strong>16. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-06">Issues and Readiness</a>.</p>
+</section>
+<section class="chapter" id="chapter-06" data-title="Issues and Readiness"><h1><strong>Issues and Readiness</strong></h1>
+<h2><strong>1. Issues Page Purpose</strong></h2>
+<p>The Issues page transforms status counts into an actionable review queue. Every row represents one diagnostic rather than one asset summary. An asset with three independent findings can therefore appear in three issue rows.</p>
+<p>This design prevents a high-severity problem from hiding additional work and allows the user to select only the fixes appropriate to the current session.</p>
+<h2><strong>2. Reading an Issue</strong></h2>
+<p>Each issue exposes the information needed to understand and evaluate it:</p>
+<ul>
+<li><strong>Asset</strong> — Object affected by the rule.</li>
+<li><strong>Severity</strong> — Warning or Error under the current policy.</li>
+<li><strong>Rule</strong> — Stable diagnostic identifier.</li>
+<li><strong>Problem</strong> — Plain-language description.</li>
+<li><strong>Detected Value</strong> — Current observed state.</li>
+<li><strong>Expected Value</strong> — Passing condition from settings.</li>
+<li><strong>Evidence</strong> — Classification or technical context supporting the result.</li>
+<li><strong>Solution</strong> — Recommended corrective direction.</li>
+<li><strong>Operation</strong> — Supported preparation action, when one exists.</li>
+<li><strong>Risk</strong> — Safe, Review Required, or Manual Only.</li>
+<li><strong>Fixability</strong> — Level of executable support.</li>
+<li><strong>Undo</strong> — Transaction visibility for the associated operation.</li>
+</ul>
+<p>The detected and expected fields are essential. They distinguish “missing LOD” from the exact comparison “1 detected; 2 required,” and distinguish a generic naming warning from the exact current name and required prefix.</p>
+<h2><strong>3. Fixability Levels</strong></h2>
+<h3><strong>3.1 Automatically Fixable</strong></h3>
+<p>The plugin has a deterministic, conflict-free operation for the current row. The action is still shown in preview and requires the selected preparation workflow to confirm execution.</p>
+<h3><strong>3.2 Fixable with Confirmation</strong></h3>
+<p>The plugin can perform the technical operation, but the result depends on project context or has meaningful content implications. Examples include folder moves and Nanite state changes.</p>
+<h3><strong>3.3 Guided Fix</strong></h3>
+<p>NEXFORGE can provide a controlled tool or plan, but the user must evaluate the result. LOD and collision work commonly belongs here.</p>
+<h3><strong>3.4 Manual Action Required</strong></h3>
+<p>The correct value cannot be selected safely from available metadata or the operation is intentionally unsupported. The row provides a solution but cannot execute.</p>
+<h3><strong>3.5 Informational</strong></h3>
+<p>The finding exposes technical state without requiring a change under the current policy.</p>
+<h2><strong>4. Selecting Fixes</strong></h2>
+<p>Use the row checkbox to select an eligible issue. <strong>Select All Fixable</strong> selects only rows with executable operations under the active mode and risk rules. It does not turn Manual Only findings into automatic operations.</p>
+<p>Before selecting a large group:</p>
+<ol>
+<li>Filter by rule or operation.</li>
+<li>Open representative asset details.</li>
+<li>Confirm settings and expected values.</li>
+<li>Review target names or paths for conflicts.</li>
+<li>Select the intended rows.</li>
+<li>Open the exact-change preview.</li>
+</ol>
+<h2><strong>5. Fix Selected</strong></h2>
+<p><strong>Fix Selected</strong> routes eligible rows into the same controlled execution model used by Prepare. The confirmation step lists the exact requested modifications. Declining confirmation leaves the assets unchanged.</p>
+<p>After execution, issue rows receive individual results and the current pack state refreshes. Resolved diagnostics leave the active issue list; failures retain their explanation.</p>
+<h2><strong>6. Status Definitions</strong></h2>
+<h3><strong>6.1 Ready</strong></h3>
+<p>The asset has no active diagnostic at Warning or Error severity under the current configuration. Ready is policy-dependent: changing requirements can change the next result.</p>
+<h3><strong>6.2 Warning</strong></h3>
+<p>At least one Warning is active and no Error is active. The asset can remain usable, but it has not met every configured preparation expectation.</p>
+<h3><strong>6.3 Error</strong></h3>
+<p>At least one Error-severity diagnostic is active. The Error count is not a claim that the asset is corrupt; it means the current policy treats the condition as blocking.</p>
+<h2><strong>7. Readiness Pillars</strong></h2>
+<p>NEXFORGE calculates six preparation pillars.</p>
+<h3><strong>7.1 Naming</strong></h3>
+<p>Evaluates assets with a configured type prefix. A check passes when the asset name begins with the expected case-sensitive prefix.</p>
+<h3><strong>7.2 Materials</strong></h3>
+<p>Evaluates applicable mesh records when material scoring is enabled. A check passes when the mesh contains a valid material-slot state and no missing-material issue.</p>
+<h3><strong>7.3 Collision</strong></h3>
+<p>Evaluates applicable Static Meshes when collision scoring is enabled. A check passes when accepted collision data is detected and no missing-collision issue remains.</p>
+<h3><strong>7.4 LOD</strong></h3>
+<p>Evaluates applicable Static Meshes when LOD scoring is enabled. A check passes when the current validation result contains no missing-LOD issue and reliable LOD data is available.</p>
+<h3><strong>7.5 Organization</strong></h3>
+<p>Evaluates assets with a configured destination folder. A check passes when the current package path is inside the expected pack-relative folder.</p>
+<h3><strong>7.6 Validation</strong></h3>
+<p>Evaluates inspected records. A check passes when the asset status is Ready.</p>
+<h2><strong>8. Pillar Formula</strong></h2>
+<p>Each applicable pillar uses:</p>
+<pre><code class="language-text">Pillar Percentage = Passed Checks / Applicable Checks × 100
+</code></pre>
+<p>The result is rounded to the nearest whole percentage for display. A pillar with no applicable checks is excluded from the overall weighted average rather than treated as a perfect or failed pillar.</p>
+<h2><strong>9. Overall Readiness Formula</strong></h2>
+<pre><code class="language-text">Overall Readiness =
+    Sum(Pillar Percentage × Pillar Weight)
+    / Sum(Applicable Pillar Weights)
+</code></pre>
+<p>Default weights are equal. Projects can change weights to reflect their own preparation priorities. Negative weights are clamped to zero.</p>
+<p>Example with equal active weights:</p>
+<table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th align="right">Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Naming</td>
+<td align="right">100%</td>
+</tr>
+<tr>
+<td>Materials</td>
+<td align="right">98%</td>
+</tr>
+<tr>
+<td>Collision</td>
+<td align="right">91%</td>
+</tr>
+<tr>
+<td>LOD</td>
+<td align="right">85%</td>
+</tr>
+<tr>
+<td>Organization</td>
+<td align="right">96%</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td align="right">94%</td>
+</tr>
+</tbody></table>
+<p>The overall value is the rounded average of applicable pillar results. If weights differ, the result changes accordingly.</p>
+<h2><strong>10. Interpreting the Score</strong></h2>
+<p>Pack Readiness is an internal NEXFORGE workflow measurement. It summarizes the active rules and configured weights; it does not replace content review, playtesting, visual inspection, performance profiling, licensing review, or project-specific acceptance criteria.</p>
+<p>Compare scores only when workspace scope and policy are equivalent. If one report requires collision and another disables it, the percentages measure different standards.</p>
+<h2><strong>11. Improving Readiness Methodically</strong></h2>
+<ol>
+<li>Resolve Errors before Warnings.</li>
+<li>Review the lowest pillar.</li>
+<li>Filter the Inspector by the corresponding issue family.</li>
+<li>Separate executable issues from manual decisions.</li>
+<li>Run a small representative batch first.</li>
+<li>Inspect the result in native asset editors and relevant levels.</li>
+<li>Continue with the remaining assets.</li>
+<li>Save a snapshot and export a report after validation.</li>
+</ol>
+<h2><strong>12. Common Interpretation Mistakes</strong></h2>
+<ul>
+<li>Treating Unclassified as missing geometry. Classification and technical validity are separate.</li>
+<li>Assuming a Ready asset is artistically final. Ready reflects configured technical rules.</li>
+<li>Comparing scores produced from different roots.</li>
+<li>Comparing scores after changing weights without documenting the policy change.</li>
+<li>Assuming Nanite Disabled is always a Warning. Its severity and rule activation are configurable.</li>
+<li>Counting issue rows as affected assets. One asset can contain multiple issue rows.</li>
+</ul>
+<h2><strong>13. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-07">Snapshots, Reports, and Audit</a>.</p>
+</section>
+<section class="chapter" id="chapter-07" data-title="Snapshots, Reports, and Audit"><h1><strong>Snapshots, Reports, and Audit</strong></h1>
+<h2><strong>1. Three Different Records</strong></h2>
+<p>NEXFORGE provides three complementary forms of history:</p>
+<ul>
+<li><strong>Snapshot</strong> — The state of one pack at a specific time.</li>
+<li><strong>Report</strong> — A structured export of current totals, readiness, and issues.</li>
+<li><strong>Audit history</strong> — A timestamped sequence of significant NEXFORGE operations and results.</li>
+</ul>
+<p>A snapshot answers “what did the pack contain?” A report answers “what is the current review result?” Audit history answers “what actions occurred?”</p>
+<h2><strong>2. Saving a Pack Snapshot</strong></h2>
+<p>Run a complete scan, review the active workspace, then select <strong>Save Pack Snapshot</strong>. The stored record includes, where available:</p>
+<ul>
+<li>workspace identity and root folder;</li>
+<li>timestamp and unique snapshot identifier;</li>
+<li>asset identities and paths;</li>
+<li>technical type, domain, category, and role;</li>
+<li>geometry and principal mesh statistics;</li>
+<li>material, collision, LOD, and Nanite state;</li>
+<li>asset status and pack readiness;</li>
+<li>diagnostic rule identities, severities, and values.</li>
+</ul>
+<p>Save a baseline before the first preparation batch and another snapshot after meaningful milestones.</p>
+<h2><strong>3. Snapshot Storage</strong></h2>
+<p>Snapshots are written beneath the project’s Saved directory in a NEXFORGE-specific location. They are project-local operational files and are not Unreal content assets.</p>
+<p>Because the Saved directory is commonly excluded from source control, include the snapshot location explicitly if a team wants to preserve or share history. Do not assume it will be committed with <code>/Content</code>.</p>
+<h2><strong>4. Compare with the Last Snapshot</strong></h2>
+<p>After a new scan, select <strong>Compare with Last Snapshot</strong>. NEXFORGE loads the latest compatible baseline for the workspace and compares it with current state.</p>
+<p>The summary can include:</p>
+<ul>
+<li>new assets;</li>
+<li>removed assets;</li>
+<li>modified assets when a reliable comparison field changed;</li>
+<li>new issues;</li>
+<li>resolved issues.</li>
+</ul>
+<p>The comparison also identifies the baseline timestamp so the user knows which review point is being used.</p>
+<h2><strong>5. What Counts as Modified</strong></h2>
+<p>Modification detection uses reliably stored and comparable fields such as object identity, path, classification, principal metrics, status, and technical state. A visual change that does not alter a captured field may not appear as Modified. Conversely, an intentional naming, path, LOD, collision, or configuration-sensitive change can appear.</p>
+<p>Use snapshot comparison as a technical change summary, not as a byte-level content diff.</p>
+<h2><strong>6. New and Resolved Issues</strong></h2>
+<p>Issue comparison uses diagnostic identity and asset context. A diagnostic present now but absent in the baseline is New. A diagnostic present in the baseline but absent now is Resolved.</p>
+<p>A policy change can create or resolve issues without an asset edit. Document settings changes when comparison history is used for formal review.</p>
+<h2><strong>7. Snapshot History</strong></h2>
+<p>The Snapshots page displays timestamped entries so the user can identify scan milestones. Use descriptive pack names and a consistent root to keep the history understandable.</p>
+<p>Recommended milestones:</p>
+<ul>
+<li>imported baseline;</li>
+<li>naming and organization complete;</li>
+<li>collision review complete;</li>
+<li>LOD and Nanite review complete;</li>
+<li>final validation.</li>
+</ul>
+<h2><strong>8. Report Content</strong></h2>
+<p>The Report page summarizes:</p>
+<ul>
+<li>pack name and root;</li>
+<li>total and inspected asset counts;</li>
+<li>Ready, Warning, and Error counts;</li>
+<li>Pack Readiness and pillar percentages;</li>
+<li>remaining issues;</li>
+<li>exact diagnostic fields;</li>
+<li>available latest-snapshot comparison totals.</li>
+</ul>
+<p>Report data is based on the current completed scan. Run a fresh scan before exporting a final report.</p>
+<h2><strong>9. CSV Export</strong></h2>
+<p>CSV is suitable for spreadsheet review, filtering, task assignment, and ingestion by internal pipeline tools. Diagnostic rows preserve asset, path, rule, severity, detected value, expected value, and suggested solution fields.</p>
+<p>Open the file in a spreadsheet application and verify delimiter and character encoding settings if the application does not detect them automatically.</p>
+<h2><strong>10. JSON Export</strong></h2>
+<p>JSON preserves nested pack, readiness, and diagnostic structure for programmatic processing. It is appropriate for internal tooling, archival comparison, or custom reporting.</p>
+<p>Consumers should treat unknown future fields as optional and identify the product version associated with an export.</p>
+<h2><strong>11. Report Storage</strong></h2>
+<p>Reports are written beneath:</p>
+<pre><code class="language-text">Project/Saved/NexForge/Reports/
+</code></pre>
+<p>Use <strong>Open Export Folder</strong> to navigate to generated files. If export fails, confirm project write permission and inspect the Output Log for the exact path and error.</p>
+<h2><strong>12. Audit History</strong></h2>
+<p>Audit history records significant NEXFORGE events with timestamps, action descriptions, context, and result state. Typical entries include:</p>
+<ul>
+<li>scan started or completed;</li>
+<li>preparation plan built;</li>
+<li>preparation confirmed;</li>
+<li>individual or batch result summary;</li>
+<li>report exported;</li>
+<li>snapshot saved;</li>
+<li>snapshot comparison completed;</li>
+<li>audit data exported.</li>
+</ul>
+<p>Audit entries support operational traceability. They do not replace source-control history because they record NEXFORGE activity rather than every possible Editor change.</p>
+<h2><strong>13. Audit CSV Export</strong></h2>
+<p>The audit view can export recent history to CSV. Use this file when a reviewer needs a chronological account of pack-preparation operations.</p>
+<p>Verify the timestamp time zone when comparing audit data with source-control commits or team communication. NEXFORGE displays and stores timestamps through Unreal date-time facilities used by the project session.</p>
+<h2><strong>14. Recommended Review Record</strong></h2>
+<p>For a professional milestone:</p>
+<ol>
+<li>Confirm settings.</li>
+<li>Run a fresh scan.</li>
+<li>Resolve or document remaining issues.</li>
+<li>Save a snapshot.</li>
+<li>Compare with the previous snapshot.</li>
+<li>Export CSV and JSON reports.</li>
+<li>Export the audit history when required.</li>
+<li>Store the files with the project milestone according to team policy.</li>
+</ol>
+<h2><strong>15. Data Management</strong></h2>
+<p>Snapshot, report, and audit files can accumulate over time. Archive important milestones, then remove obsolete generated records through normal project file management when authorized by the team. Removing a generated report or snapshot does not delete Unreal content assets, but it removes that historical record.</p>
+<h2><strong>16. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-08">Settings Reference</a>.</p>
+</section>
+<section class="chapter" id="chapter-08" data-title="Settings Reference"><h1><strong>Settings Reference</strong></h1>
+<h2><strong>1. Settings Philosophy</strong></h2>
+<p>NEXFORGE supplies usable defaults but does not assume one convention fits every project. Settings define what names, folders, technical requirements, severities, and readiness priorities mean for the active project.</p>
+<p>Configure policy before final validation. After changing a setting that affects inventory, classification, validation, organization, or scoring, run a new scan.</p>
+<h2><strong>2. Settings Sources</strong></h2>
+<p>Plugin defaults are stored in:</p>
+<pre><code class="language-text">NexForge/Config/DefaultNexForge.ini
+</code></pre>
+<p>Project-specific values can be saved through the NEXFORGE Settings page and corresponding Unreal project configuration. Project values take precedence over matching defaults.</p>
+<p>Keep shared policy under source control when team members must receive identical validation behavior.</p>
+<h2><strong>3. General Settings</strong></h2>
+<h3><strong>3.1 Product and workspace behavior</strong></h3>
+<p>General settings identify the product version and govern persistent workspace behavior exposed by the Editor interface.</p>
+<h3><strong>3.2 Ignored folders</strong></h3>
+<p><code>IgnoredFolders</code> lists folder segments excluded from pack scanning. The default includes development-oriented locations. Add only folders that should never contribute to pack inventory, readiness, issues, or reports.</p>
+<p>Changing ignored folders requires a rescan.</p>
+<h2><strong>4. Naming Conventions</strong></h2>
+<p>Naming settings map technical asset classes to required prefixes.</p>
+<table>
+<thead>
+<tr>
+<th>Technical type</th>
+<th>Default prefix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Static Mesh</td>
+<td><code>SM_</code></td>
+</tr>
+<tr>
+<td>Skeletal Mesh</td>
+<td><code>SK_</code></td>
+</tr>
+<tr>
+<td>Skeleton</td>
+<td><code>SKEL_</code></td>
+</tr>
+<tr>
+<td>Animation Sequence</td>
+<td><code>A_</code></td>
+</tr>
+<tr>
+<td>Animation Montage</td>
+<td><code>AM_</code></td>
+</tr>
+<tr>
+<td>Blend Space</td>
+<td><code>BS_</code></td>
+</tr>
+<tr>
+<td>Physics Asset</td>
+<td><code>PHYS_</code></td>
+</tr>
+<tr>
+<td>Control Rig</td>
+<td><code>CR_</code></td>
+</tr>
+<tr>
+<td>IK Rig</td>
+<td><code>IK_</code></td>
+</tr>
+<tr>
+<td>IK Retargeter</td>
+<td><code>RTG_</code></td>
+</tr>
+<tr>
+<td>Material</td>
+<td><code>M_</code></td>
+</tr>
+<tr>
+<td>Material Instance</td>
+<td><code>MI_</code></td>
+</tr>
+<tr>
+<td>Texture 2D</td>
+<td><code>T_</code></td>
+</tr>
+<tr>
+<td>Blueprint</td>
+<td><code>BP_</code></td>
+</tr>
+<tr>
+<td>World / Map</td>
+<td><code>MAP_</code></td>
+</tr>
+</tbody></table>
+<p>Prefix checks are case-sensitive. If a project uses different conventions, change both preparation and validation prefix settings consistently so proposed names and rule expectations agree.</p>
+<h2><strong>5. Category Keywords</strong></h2>
+<p>Each category contains a comma-separated vocabulary. The classifier compares normalized name and path tokens with these entries.</p>
+<p>When editing vocabulary:</p>
+<ul>
+<li>separate terms with commas;</li>
+<li>use stable, descriptive words;</li>
+<li>include common singular and plural forms;</li>
+<li>include team abbreviations only when unambiguous;</li>
+<li>avoid assigning one broad word to unrelated categories;</li>
+<li>review ambiguous and unclassified filters after rescanning.</li>
+</ul>
+<p>The category-family control presents vocabulary in manageable groups so users do not need to edit one oversized line.</p>
+<h2><strong>6. Organization Structure</strong></h2>
+<p>Organization settings map asset classes to folders relative to the pack root. Defaults include:</p>
+<ul>
+<li>Static Mesh and supported mesh-related types → <code>Meshes</code></li>
+<li>Materials and Material Instances → <code>Materials</code></li>
+<li>Texture 2D → <code>Textures</code></li>
+<li>Blueprint and rig-definition types → <code>Blueprints</code></li>
+<li>World → <code>Maps</code></li>
+</ul>
+<p>The folder value is a relative name, not a full <code>/Game</code> path. NEXFORGE combines it with the selected pack root when building a move proposal.</p>
+<p>Changing the structure does not move assets. It changes the Organization pillar and future proposed paths after rescan or plan rebuild.</p>
+<h2><strong>7. LOD Policy</strong></h2>
+<h3><strong>7.1 Required LOD count</strong></h3>
+<p><code>RequiredLODCount</code> controls validation. A Static Mesh below the required count can receive a Missing LOD diagnostic according to the active Nanite condition and policy.</p>
+<h3><strong>7.2 Target LOD count</strong></h3>
+<p><code>TargetLODCount</code> controls the proposed preparation result. Keep it aligned with or above the validation requirement.</p>
+<h3><strong>7.3 Triangle reduction</strong></h3>
+<p><code>LODTriangleReduction</code> supplies the reduction preset for controlled LOD generation. The default value of <code>0.5</code> represents a 50 percent preset in the preparation description.</p>
+<p>Always judge generated LODs visually. A single reduction value cannot serve every silhouette or viewing distance.</p>
+<h2><strong>8. Collision Policy</strong></h2>
+<h3><strong>8.1 Require collision</strong></h3>
+<p><code>RequireCollision</code> activates missing-collision validation for applicable Static Meshes.</p>
+<h3><strong>8.2 Collision shape</strong></h3>
+<p><code>CollisionShape</code> selects the supported simple shape proposed for generation, such as Box where available through the current implementation.</p>
+<p>Generated collision remains Review Required. The setting defines the requested primitive type, not the correct gameplay volume for every mesh.</p>
+<h2><strong>9. Material Policy</strong></h2>
+<p><code>RequireMaterials</code> controls whether applicable meshes require valid material-slot state. <code>ScoreMaterials</code> controls whether the Materials pillar participates when checks are applicable.</p>
+<p>Disabling a score pillar and disabling a validation rule are separate choices. Review both when establishing policy.</p>
+<h2><strong>10. Nanite Policy</strong></h2>
+<p><code>WarnWhenNaniteDisabled</code> determines whether disabled Nanite state contributes a warning where the rule applies. <code>NaniteDisabledSeverity</code> determines the configured severity.</p>
+<p>Keep the warning disabled when the project intentionally mixes Nanite and non-Nanite assets. Enable it only when the project has a clear expectation that makes disabled state actionable.</p>
+<h2><strong>11. Skeletal and Animation Policy</strong></h2>
+<p>Settings include required skeleton and optional Physics Asset expectations for supported records. Use them with the appropriate validation profile.</p>
+<p>The presence of a reference confirms technical linkage, not deformation quality, bone naming quality, skin weighting, retargeting quality, animation content quality, or gameplay suitability. Those require specialized review.</p>
+<h2><strong>12. Validation Severity</strong></h2>
+<p>Severity settings control how rule failures affect asset status. Available defaults include:</p>
+<ul>
+<li>Naming → Warning</li>
+<li>Unclassified → Warning</li>
+<li>Missing Material → Error</li>
+<li>Missing Collision → Warning</li>
+<li>Missing LOD → Warning</li>
+<li>Nanite Disabled → Warning when enabled</li>
+</ul>
+<p>Choose Error for conditions that should block the project’s internal completion standard. Choose Warning for conditions that require review but may be acceptable by design.</p>
+<h2><strong>13. Readiness Weights</strong></h2>
+<p>The six weights are:</p>
+<ul>
+<li>Naming Weight</li>
+<li>Materials Weight</li>
+<li>Collision Weight</li>
+<li>LOD Weight</li>
+<li>Organization Weight</li>
+<li>Validation Weight</li>
+</ul>
+<p>The default value for each is <code>20.0</code>. Equal values produce equal weighting; the absolute total is not required to equal 100 because the formula normalizes by the active weight sum.</p>
+<p>A zero weight removes an applicable pillar’s influence from the overall score while leaving the pillar percentage visible. Negative values are clamped to zero.</p>
+<h2><strong>14. Readiness Participation Switches</strong></h2>
+<ul>
+<li><code>ScoreMaterials</code></li>
+<li><code>ScoreCollision</code></li>
+<li><code>ScoreLODs</code></li>
+</ul>
+<p>These switches control whether their technical checks are populated for scoring. Naming, Organization, and Validation are calculated from their applicable records.</p>
+<h2><strong>15. Recommended Configuration Workflow</strong></h2>
+<ol>
+<li>Duplicate or version the project configuration through source control.</li>
+<li>Define naming prefixes.</li>
+<li>Define pack-relative folders.</li>
+<li>Tune category keywords using representative assets.</li>
+<li>Set validation requirements.</li>
+<li>Assign severity.</li>
+<li>Set readiness weights.</li>
+<li>Define ignored folders.</li>
+<li>Scan a small representative folder.</li>
+<li>Review every issue family.</li>
+<li>Adjust policy before scanning the full pack.</li>
+<li>Record the policy used for milestone reports.</li>
+</ol>
+<h2><strong>16. Reset and Recovery</strong></h2>
+<p>If a project setting causes unexpected results, compare the project override with <code>DefaultNexForge.ini</code>. Restore only the relevant NEXFORGE keys through normal configuration editing or the Settings interface, restart the Editor if required, and rescan.</p>
+<p>Do not delete unrelated project configuration to reset NEXFORGE.</p>
+<h2><strong>17. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-09">Safety and Recovery</a>.</p>
+</section>
+<section class="chapter" id="chapter-09" data-title="Safety and Recovery"><h1><strong>Safety and Recovery</strong></h1>
+<h2><strong>1. Safety Principles</strong></h2>
+<p>NEXFORGE is designed around explicit scope, visible intent, and individual results. The core principles are:</p>
+<ul>
+<li>scanning is read-only;</li>
+<li>preparation planning is read-only;</li>
+<li>assets are not deleted by the plugin;</li>
+<li>important batch operations require an exact preview;</li>
+<li>execution requires confirmation;</li>
+<li>existing collision is not silently replaced;</li>
+<li>unsupported or artistic decisions remain manual;</li>
+<li>success is not reported when saving fails;</li>
+<li>partial failures remain visible;</li>
+<li>transaction support is reported per operation.</li>
+</ul>
+<h2><strong>2. Analysis Does Not Equal Authorization</strong></h2>
+<p>Opening an asset detail, filtering issues, calculating readiness, saving a report, or building a plan does not authorize asset modification. Execution requires a preparation mode that permits it, selected executable rows, and acceptance of the confirmation dialog.</p>
+<h2><strong>3. Exact Scope Verification</strong></h2>
+<p>Before every batch, verify:</p>
+<ul>
+<li>the displayed pack name;</li>
+<li>the <code>/Game/...</code> root folder;</li>
+<li>the number of selected actions;</li>
+<li>the current and proposed values;</li>
+<li>the operation type;</li>
+<li>the risk level;</li>
+<li>the Undo field.</li>
+</ul>
+<p>A correct action applied to the wrong pack is still an incorrect result. Scope verification is the first safety step.</p>
+<h2><strong>4. Preview and Confirmation</strong></h2>
+<p>The exact-change preview is the final authorization boundary. It lists the operations that NEXFORGE will request from Unreal Editor. Declining the dialog cancels the request.</p>
+<p>When a preview is long, review it by operation family before confirmation. Large naming and move batches should be checked for duplicate target patterns and shared dependencies.</p>
+<h2><strong>5. Risk Levels</strong></h2>
+<h3><strong>5.1 Safe</strong></h3>
+<p>The action is deterministic and conflict-free under the data available during planning. User confirmation is still required by the batch workflow.</p>
+<h3><strong>5.2 Review Required</strong></h3>
+<p>The Editor operation is supported, but project context or content quality must be judged by the user. Folder moves, Nanite changes, collision generation, and LOD generation commonly require review.</p>
+<h3><strong>5.3 Manual Only</strong></h3>
+<p>NEXFORGE will not execute the row. The issue requires an artistic choice, unsupported edit, conflict resolution, or specialized tool.</p>
+<h2><strong>6. Transactions and Undo</strong></h2>
+<p>Transaction-supported mesh actions display Undo support in the plan. Version 1.0.0 provides transaction integration for supported Nanite, simple collision, and controlled LOD operations.</p>
+<p>Rename and move actions use Unreal Asset Tools and do not promise the same Undo behavior. Read the plan rather than assuming all rows are reversible through <strong>Edit → Undo</strong>.</p>
+<p>Undo is a convenience, not a substitute for source control or backup. Transactions can be lost when the Editor closes and may not cover external side effects.</p>
+<h2><strong>7. Source Control</strong></h2>
+<p>Before modification:</p>
+<ol>
+<li>synchronize the working copy;</li>
+<li>verify asset ownership and lock policy;</li>
+<li>check out or make writable the intended assets;</li>
+<li>create a clean checkpoint;</li>
+<li>keep unrelated changes separate.</li>
+</ol>
+<p>After modification:</p>
+<ol>
+<li>review the NEXFORGE result table;</li>
+<li>inspect modified assets in Unreal Editor;</li>
+<li>review source-control changes and redirectors;</li>
+<li>run validation again;</li>
+<li>commit only verified changes.</li>
+</ol>
+<h2><strong>8. Save Verification</strong></h2>
+<p>After an Editor operation, NEXFORGE requests asset save. A row is not marked Succeeded if save fails. The failure message identifies that the change may remain in memory and that the asset is dirty.</p>
+<p>When this occurs:</p>
+<ol>
+<li>stop additional batch work;</li>
+<li>inspect the asset’s current state;</li>
+<li>check write permissions, source-control checkout, disk space, and package validity;</li>
+<li>save or revert through the project’s normal workflow;</li>
+<li>run a fresh scan before continuing.</li>
+</ol>
+<h2><strong>9. Existing Collision Protection</strong></h2>
+<p>Simple collision generation rechecks collision at execution time. If collision now exists, the action is skipped. This protects collision authored after plan construction and prevents a stale plan from replacing it.</p>
+<p>NEXFORGE does not decide whether an existing collision shape is correct. Inspect it visually and test it in the intended gameplay context.</p>
+<h2><strong>10. LOD Protection</strong></h2>
+<p>Controlled LOD generation checks the current LOD state before execution. It does not silently overwrite a developed LOD chain. If the asset no longer meets operation prerequisites, the row receives a non-success result with an explanation.</p>
+<p>Review generated LODs before committing. Preserve manually authored LODs unless the user intentionally replaces them through an appropriate dedicated workflow.</p>
+<h2><strong>11. Naming and Move Protection</strong></h2>
+<p>Plan construction checks for existing target object paths and conflicts between planned targets. Conflicting actions become Manual Only.</p>
+<p>After rename or move:</p>
+<ul>
+<li>review redirectors;</li>
+<li>verify references in Blueprints, levels, materials, and data assets;</li>
+<li>use Unreal Editor’s redirector tools according to project policy;</li>
+<li>inspect source-control moves rather than treating them as delete-and-add noise without review.</li>
+</ul>
+<h2><strong>12. Partial Failure</strong></h2>
+<p>A batch can contain successful, failed, skipped, and cancelled rows. NEXFORGE records them separately. Do not judge success only from a completion notification; review the result summary and every non-success row.</p>
+<p>If a batch stops midway, the project is not rolled back automatically as one global operation. Use row results, audit history, source control, and snapshots to understand the state.</p>
+<h2><strong>13. Cancellation</strong></h2>
+<p>Cancellation does not reverse completed actions. It prevents remaining work where safe. The current operation may need to finish before cancellation takes effect.</p>
+<p>After cancellation, review completed rows, save or revert as appropriate, and scan again before building another plan.</p>
+<h2><strong>14. Recommended Recovery Order</strong></h2>
+<p>When an unexpected result occurs:</p>
+<ol>
+<li>stop further preparation;</li>
+<li>read the row result and Output Log;</li>
+<li>inspect the affected asset in its native editor;</li>
+<li>use Unreal Undo if the row explicitly supports it and the session state allows it;</li>
+<li>otherwise revert the affected asset through source control or restore from backup;</li>
+<li>resolve file access or policy issues;</li>
+<li>run a fresh scan;</li>
+<li>rebuild a smaller plan and test one representative action.</li>
+</ol>
+<h2><strong>15. Production Batch Strategy</strong></h2>
+<ul>
+<li>Start with a small representative subset.</li>
+<li>Group actions by type.</li>
+<li>Apply naming before organization when both are required, then rescan.</li>
+<li>Review Nanite, collision, and LOD on representative content before broad application.</li>
+<li>Keep batches small enough that result review remains practical.</li>
+<li>Save snapshots at milestones.</li>
+<li>Export a final report after the last scan.</li>
+</ul>
+<h2><strong>16. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-10">Troubleshooting</a>.</p>
+</section>
+<section class="chapter" id="chapter-10" data-title="Troubleshooting"><h1><strong>Troubleshooting</strong></h1>
+<p>Use this guide by symptom. Preserve the exact visible message and relevant Output Log lines before restarting the Editor; they often identify the failed path, asset, subsystem, or rule directly.</p>
+<h2><strong>1. NEXFORGE Does Not Appear in the Plugins Window</strong></h2>
+<h3><strong>Likely causes</strong></h3>
+<ul>
+<li>The plugin folder is nested one level too deeply.</li>
+<li><code>NexForge.uplugin</code> is missing or renamed.</li>
+<li>The package targets a different engine version or platform.</li>
+<li>The Editor has not restarted after installation.</li>
+</ul>
+<h3><strong>Resolution</strong></h3>
+<ol>
+<li>Close Unreal Editor.</li>
+<li>Confirm the descriptor path is exactly <code>YourProject/Plugins/NexForge/NexForge.uplugin</code> for project installation.</li>
+<li>Confirm <code>Binaries</code>, <code>Config</code>, <code>Content</code>, <code>Documentation</code>, <code>Resources</code>, and <code>Source</code> are directly beneath <code>NexForge</code>.</li>
+<li>Confirm the package version matches Unreal Engine 5.8 Windows 64-bit Editor.</li>
+<li>Reopen the project and search for <strong>NEXFORGE</strong> under <strong>Edit → Plugins</strong>.</li>
+</ol>
+<h2><strong>2. The Plugin Is Enabled but the Window Is Missing</strong></h2>
+<h3><strong>Resolution</strong></h3>
+<ol>
+<li>Open <strong>Tools → NEXFORGE</strong>.</li>
+<li>If the tab was previously docked off-screen, reset or restore the Unreal Editor layout through the standard Window layout controls.</li>
+<li>Check the Output Log for a NEXFORGE module startup error.</li>
+<li>Restart the Editor after confirming the plugin remains enabled.</li>
+</ol>
+<h2><strong>3. Scan Pack Is Unavailable</strong></h2>
+<h3><strong>Likely causes</strong></h3>
+<ul>
+<li>Pack Name is empty.</li>
+<li>Root Folder is empty or not a valid <code>/Game</code> path.</li>
+<li>The asset registry is still discovering content.</li>
+<li>Another NEXFORGE operation is active.</li>
+</ul>
+<h3><strong>Resolution</strong></h3>
+<p>Set both workspace fields, select a valid Content Browser folder, wait for discovery or the current operation to finish, then try again.</p>
+<h2><strong>4. Scan Returns Zero Assets</strong></h2>
+<h3><strong>Resolution</strong></h3>
+<ol>
+<li>Open the root in the Content Browser and confirm assets exist beneath it.</li>
+<li>Confirm the selected path is not narrower than intended.</li>
+<li>Review ignored-folder settings.</li>
+<li>Confirm the assets belong to <code>/Game</code> rather than engine or plugin content outside the selected root.</li>
+<li>Scan again after Asset Registry discovery completes.</li>
+</ol>
+<h2><strong>5. Total Assets and Inspector Rows Differ</strong></h2>
+<p>This can be normal. Total Assets includes all registry assets in scope, while Pack Inspector focuses on supported technical types that produce inspection records. Materials, textures, maps, Blueprints, and other inventory items may contribute to totals or organization checks without appearing as mesh-detail rows.</p>
+<h2><strong>6. A Technical Value Is Unavailable</strong></h2>
+<h3><strong>Possible explanations</strong></h3>
+<ul>
+<li>The field does not apply to that technical type.</li>
+<li>Required object data was not available from the registry.</li>
+<li>The asset could not be loaded.</li>
+<li>The Editor subsystem could not retrieve a reliable measurement.</li>
+<li>Derived data or thumbnail data has not been generated.</li>
+</ul>
+<h3><strong>Resolution</strong></h3>
+<p>Open the native asset editor, confirm the asset loads correctly, save it if appropriate, review the Output Log, then scan again. Do not treat unavailable as zero.</p>
+<h2><strong>7. Thumbnail Is Missing</strong></h2>
+<p>Open the asset in its native editor and allow Unreal to render or cache its thumbnail, then return to NEXFORGE. A missing thumbnail does not by itself fail geometry validation.</p>
+<h2><strong>8. Classification Is Incorrect</strong></h2>
+<h3><strong>Resolution</strong></h3>
+<ol>
+<li>Open Asset Details and read the matched keyword and source.</li>
+<li>Apply a manual category for a genuine exception.</li>
+<li>For a recurring pattern, edit the relevant category keyword family.</li>
+<li>Remove the same broad token from competing categories.</li>
+<li>Rescan and review the ambiguous filter.</li>
+</ol>
+<h2><strong>9. Many Assets Are Unclassified</strong></h2>
+<p>The pack vocabulary may differ from the defaults, names may be highly abbreviated, or folder organization may contain little semantic information. Add stable project terms to category families rather than manually overriding hundreds of assets one by one.</p>
+<h2><strong>10. A Warning Has No Obvious Cause</strong></h2>
+<p>Open the issue or asset detail and read:</p>
+<ul>
+<li>rule identifier;</li>
+<li>detected value;</li>
+<li>expected value;</li>
+<li>suggested solution;</li>
+<li>severity;</li>
+<li>fixability.</li>
+</ul>
+<p>If the expected value is inappropriate, change project policy and rescan. If the detected value appears incorrect, verify the asset in its native editor and review the Output Log.</p>
+<h2><strong>11. Build / Refresh Plan Does Not Modify Assets</strong></h2>
+<p>This is correct behavior. Building or refreshing a plan is read-only. Select an execution-capable mode, choose eligible rows, select <strong>Review &amp; Execute Selected</strong>, inspect the preview, and confirm.</p>
+<h2><strong>12. Execute Button Is Disabled</strong></h2>
+<h3><strong>Likely causes</strong></h3>
+<ul>
+<li>Analyze Only is active.</li>
+<li>No row is selected.</li>
+<li>Selected rows are Manual Only.</li>
+<li>The plan is stale or absent.</li>
+<li>An operation is already running.</li>
+</ul>
+<h3><strong>Resolution</strong></h3>
+<p>Choose Guided Preparation or Prepare All Safe Fixes, rebuild the plan if required, select executable rows, and review their risk and fixability.</p>
+<h2><strong>13. Rename Action Becomes Manual Only</strong></h2>
+<p>The proposed target name or object path already exists, or two planned actions target the same result. Choose a unique name manually, save the asset, and scan again.</p>
+<h2><strong>14. Move or Rename Fails</strong></h2>
+<h3><strong>Possible causes</strong></h3>
+<ul>
+<li>Asset is read-only or not checked out.</li>
+<li>A target path exists.</li>
+<li>A referencer or source-control rule blocks the operation.</li>
+<li>Asset Tools rejects the request.</li>
+</ul>
+<h3><strong>Resolution</strong></h3>
+<p>Read the row’s failure reason and Output Log. Resolve checkout, permissions, conflict, or referencer problems, then rebuild the plan. Do not repeat the same batch without understanding the first failure.</p>
+<h2><strong>15. Nanite Action Reports Success but the View Looks Stale</strong></h2>
+<p>The current release refreshes pack state after confirmed operations. If the row still shows the old value:</p>
+<ol>
+<li>confirm the execution row says Succeeded rather than merely plan built;</li>
+<li>open the mesh in the Static Mesh Editor and verify the saved Nanite setting;</li>
+<li>check for a save failure or dirty asset;</li>
+<li>run a complete scan if another tool changed the asset concurrently.</li>
+</ol>
+<h2><strong>16. Collision Generation Is Skipped</strong></h2>
+<p>NEXFORGE skips generation when simple collision exists at execution time. This protects existing work and can occur when the asset changed after the plan was built. Refresh the plan and inspect collision in the Static Mesh Editor.</p>
+<h2><strong>17. LOD Generation Fails or Is Skipped</strong></h2>
+<p>The mesh may already contain a developed LOD chain, may no longer match prerequisites, may be read-only, or the Editor subsystem may reject the requested reduction. Review the current LOD count and failure reason, then decide whether a dedicated manual LOD workflow is required.</p>
+<h2><strong>18. An Operation Changed Memory but Could Not Save</strong></h2>
+<p>Stop the batch. The row should report failure and indicate that the asset remains dirty. Check source-control checkout, file permissions, disk space, and package state. Save intentionally or revert through source control, then scan again.</p>
+<h2><strong>19. Readiness Did Not Improve</strong></h2>
+<h3><strong>Possible causes</strong></h3>
+<ul>
+<li>Another diagnostic remains on the same asset.</li>
+<li>The modified area is not the lowest pillar.</li>
+<li>The settings require a different value.</li>
+<li>The operation did not save.</li>
+<li>The pack needs a fresh scan after a manual external edit.</li>
+<li>Organization, Naming, or Validation pillars remain below target.</li>
+</ul>
+<p>Open the pillar breakdown and remaining issues rather than relying only on the overall percentage.</p>
+<h2><strong>20. Snapshot Comparison Has No Baseline</strong></h2>
+<p>Save at least one snapshot for the current workspace, preserve the same pack root, run a later scan, then compare. A changed root can represent a different workspace context.</p>
+<h2><strong>21. An Expected Modification Is Not Detected</strong></h2>
+<p>Snapshot comparison uses stored technical fields, not a complete binary diff. A visual edit that does not change a captured field may not appear. Use source control for complete file-change history.</p>
+<h2><strong>22. Report Export Fails</strong></h2>
+<p>Confirm the project Saved directory is writable and disk space is available. Review the exact export path and error in the Output Log. Close another application if it has locked an existing report file, then export again.</p>
+<h2><strong>23. Where to Find Logs</strong></h2>
+<p>Open <strong>Window → Developer Tools → Output Log</strong> and filter for <code>NexForge</code>. Project session logs are also stored through Unreal’s normal project log location. Audit history is available from the NEXFORGE interface and can be exported to CSV.</p>
+<h2><strong>24. Information to Collect for Support</strong></h2>
+<p>Provide:</p>
+<ul>
+<li>NEXFORGE version;</li>
+<li>Unreal Engine version and platform;</li>
+<li>workspace root;</li>
+<li>operation mode;</li>
+<li>affected asset path;</li>
+<li>rule identifier or operation;</li>
+<li>detected and expected values;</li>
+<li>exact row result and failure reason;</li>
+<li>relevant NEXFORGE Output Log lines;</li>
+<li>reproducible steps on a minimal folder when possible.</li>
+</ul>
+<p>Do not send proprietary asset files unless the support process explicitly requires and authorizes them.</p>
+<h2><strong>25. Next Step</strong></h2>
+<p>Continue with <a href="#chapter-11">Technical Reference</a>.</p>
+</section>
+<section class="chapter" id="chapter-11" data-title="Technical Reference"><h1><strong>Technical Reference</strong></h1>
+<h2><strong>1. Product Identity</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Technical plugin name</td>
+<td><code>NexForge</code></td>
+</tr>
+<tr>
+<td>Friendly name</td>
+<td><code>NEXFORGE — Asset Pack Prep</code></td>
+</tr>
+<tr>
+<td>Version</td>
+<td><code>1.0.0</code></td>
+</tr>
+<tr>
+<td>Engine package</td>
+<td>Unreal Engine 5.8</td>
+</tr>
+<tr>
+<td>Packaged editor platform</td>
+<td>Windows 64-bit</td>
+</tr>
+<tr>
+<td>Plugin type</td>
+<td>Editor Code Plugin</td>
+</tr>
+<tr>
+<td>Content support</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Runtime modules</td>
+<td>None</td>
+</tr>
+</tbody></table>
+<h2><strong>2. Plugin Directory Layout</strong></h2>
+<pre><code class="language-text">NexForge/
+├── Binaries/
+├── Config/
+├── Content/
+├── Documentation/
+├── Resources/
+├── Source/
+│   ├── NexForgeCore/
+│   ├── NexForgeEditor/
+│   └── NexForgeValidation/
+├── CHANGELOG.md
+├── README.md
+└── NexForge.uplugin
+</code></pre>
+<p>The folder containing <code>NexForge.uplugin</code> is the plugin root. Do not add an additional wrapper directory inside <code>YourProject/Plugins/NexForge</code>.</p>
+<h2><strong>3. Module Responsibilities</strong></h2>
+<h3><strong>3.1 NexForgeCore</strong></h3>
+<p><strong>Type:</strong> Editor<br><strong>Loading phase:</strong> Default</p>
+<p>Responsibilities:</p>
+<ul>
+<li>workspace data structures and validation;</li>
+<li>pack scanning and Asset Registry integration;</li>
+<li>asset records and technical-type detection;</li>
+<li>deterministic classification;</li>
+<li>category, domain, role, and profile definitions;</li>
+<li>manual category override persistence;</li>
+<li>shared NEXFORGE log category.</li>
+</ul>
+<h3><strong>3.2 NexForgeValidation</strong></h3>
+<p><strong>Type:</strong> Editor<br><strong>Loading phase:</strong> Default</p>
+<p>Responsibilities:</p>
+<ul>
+<li>validation policy loading;</li>
+<li>asset-specific rule evaluation;</li>
+<li>diagnostic construction;</li>
+<li>status resolution;</li>
+<li>readiness pillar calculation;</li>
+<li>deterministic weighted overall score.</li>
+</ul>
+<h3><strong>3.3 NexForgeEditor</strong></h3>
+<p><strong>Type:</strong> Editor<br><strong>Loading phase:</strong> PostEngineInit</p>
+<p>Responsibilities:</p>
+<ul>
+<li>Slate style and dockable workspace;</li>
+<li>Dashboard, Inspector, Prepare, Issues, Snapshots, Report, and Settings pages;</li>
+<li>detailed mesh inspection UI;</li>
+<li>preparation-plan construction and execution;</li>
+<li>Unreal Asset Tools and Editor subsystem integration;</li>
+<li>reports, snapshots, comparisons, and audit history;</li>
+<li>progress, confirmation, result feedback, and live refresh.</li>
+</ul>
+<h2><strong>4. Why All Modules Are Editor Modules</strong></h2>
+<p>NEXFORGE operates on Editor-only systems such as the Asset Registry, Asset Tools, editor subsystems, Slate tabs, asset thumbnails, and content preparation transactions. Declaring the modules as Editor prevents them from being treated as runtime gameplay dependencies.</p>
+<h2><strong>5. Supported Technical Types</strong></h2>
+<p>The core type system recognizes:</p>
+<ul>
+<li>Static Mesh</li>
+<li>Skeletal Mesh</li>
+<li>Skeleton</li>
+<li>Animation Sequence</li>
+<li>Animation Montage</li>
+<li>Blend Space</li>
+<li>Physics Asset</li>
+<li>Control Rig</li>
+<li>IK Rig</li>
+<li>IK Retargeter</li>
+</ul>
+<p>An unsupported type can remain in total pack inventory but does not receive fabricated technical data.</p>
+<h2><strong>6. Asset Record Fields</strong></h2>
+<p>An inspected record can contain:</p>
+<h3><strong>Identity and classification</strong></h3>
+<ul>
+<li>asset name;</li>
+<li>package path;</li>
+<li>object path;</li>
+<li>class path;</li>
+<li>technical type;</li>
+<li>domain;</li>
+<li>category;</li>
+<li>role;</li>
+<li>validation profile;</li>
+<li>manual-category state;</li>
+<li>classification evidence.</li>
+</ul>
+<h3><strong>Geometry and storage</strong></h3>
+<ul>
+<li>triangles and vertices;</li>
+<li>Nanite triangles and vertices;</li>
+<li>estimated compressed size;</li>
+<li>LOD count and minimum LOD;</li>
+<li>UV channel count;</li>
+<li>dimensions.</li>
+</ul>
+<h3><strong>Material and collision</strong></h3>
+<ul>
+<li>material-slot count;</li>
+<li>collision primitive count;</li>
+<li>collision section count;</li>
+<li>collision complexity;</li>
+<li>Nanite state.</li>
+</ul>
+<h3><strong>Skeletal and animation metadata</strong></h3>
+<ul>
+<li>bone count;</li>
+<li>Physics Asset body count;</li>
+<li>skeleton reference;</li>
+<li>Physics Asset reference;</li>
+<li>preview mesh reference;</li>
+<li>animation frame count;</li>
+<li>animation duration;</li>
+<li>type-specific metadata.</li>
+</ul>
+<h3><strong>Validation</strong></h3>
+<ul>
+<li>issue flags;</li>
+<li>Ready, Warning, or Error status;</li>
+<li>issue summary;</li>
+<li>complete diagnostic array.</li>
+</ul>
+<p>Fields use unavailable or not-applicable states when reliable data cannot be obtained.</p>
+<h2><strong>7. Diagnostic Data Model</strong></h2>
+<p>Each diagnostic contains:</p>
+<ul>
+<li>severity;</li>
+<li>rule identifier;</li>
+<li>message;</li>
+<li>detected value;</li>
+<li>expected value;</li>
+<li>suggested solution;</li>
+<li>fixability.</li>
+</ul>
+<p>Issue flags cover missing collision, missing material, missing LOD, naming mismatch, Nanite disabled, unclassified, no geometry, unavailable metadata, missing skeleton, missing Physics Asset, empty animation, missing preview mesh, and ambiguous classification.</p>
+<h2><strong>8. Classification Data Model</strong></h2>
+<p>A classification rule contains:</p>
+<ul>
+<li>domain;</li>
+<li>category;</li>
+<li>role;</li>
+<li>priority;</li>
+<li>keyword list.</li>
+</ul>
+<p>A classification result contains:</p>
+<ul>
+<li>resolved domain, category, and role;</li>
+<li>matched keyword;</li>
+<li>match source;</li>
+<li>explanation;</li>
+<li>match count;</li>
+<li>ambiguity state.</li>
+</ul>
+<p>Manual overrides are indexed by object path and stored separately from the asset package.</p>
+<h2><strong>9. Preparation Operations</strong></h2>
+<p>Supported operation identifiers include:</p>
+<ul>
+<li>Rename Asset</li>
+<li>Move Asset</li>
+<li>Enable Nanite</li>
+<li>Disable Nanite</li>
+<li>Generate Simple Collision</li>
+<li>Generate Controlled LODs</li>
+<li>Review Material Assignment</li>
+</ul>
+<p>The material-review operation is Manual Only. Preparation actions contain original object path, asset name, current and proposed values, operation, risk, fixability, selection state, execution eligibility, Undo support, result, and failure reason.</p>
+<h2><strong>10. Risk and Result Enumerations</strong></h2>
+<h3><strong>Risk</strong></h3>
+<ul>
+<li>Safe</li>
+<li>Review Required</li>
+<li>Manual Only</li>
+</ul>
+<h3><strong>Result</strong></h3>
+<ul>
+<li>Pending</li>
+<li>Succeeded</li>
+<li>Failed</li>
+<li>Skipped</li>
+<li>Cancelled</li>
+</ul>
+<p>Risk describes whether execution is eligible and what level of review is required. Result describes what actually happened after a confirmed request.</p>
+<h2><strong>11. Readiness Implementation</strong></h2>
+<p>The system builds Naming, Materials, Collision, LOD, Organization, and Validation pillars. Each pillar stores passed checks, applicable checks, percentage, and weight.</p>
+<p>Applicable pillar percentage:</p>
+<pre><code class="language-text">round(100 × passed checks / applicable checks)
+</code></pre>
+<p>Overall percentage:</p>
+<pre><code class="language-text">round(sum(pillar percentage × weight) / sum(applicable weights))
+</code></pre>
+<p>Pillars without applicable checks are excluded from the denominator.</p>
+<h2><strong>12. Configuration Sections</strong></h2>
+<p>The shipped configuration contains:</p>
+<ul>
+<li><code>[NexForge]</code> — product identity.</li>
+<li><code>[NexForge.Readiness]</code> — pillar weights and technical scoring switches.</li>
+<li><code>[NexForge.Preparation]</code> — naming prefixes, organization folders, LOD target, reduction preset, and collision shape.</li>
+<li><code>[NexForge.Taxonomy]</code> — category keyword families.</li>
+<li><code>[NexForge.Validation]</code> — required values, validation switches, and severities.</li>
+<li><code>[NexForge.Settings]</code> — ignored-folder policy.</li>
+</ul>
+<p>Project overrides should use the same section and key names through the project’s normal Unreal configuration hierarchy.</p>
+<h2><strong>13. Generated Data Locations</strong></h2>
+<p>NEXFORGE generated operational data is stored beneath the project Saved directory. Principal locations include:</p>
+<pre><code class="language-text">Project/Saved/NexForge/Reports/
+Project/Saved/NexForge/
+</code></pre>
+<p>Snapshots and audit history use NEXFORGE-managed subpaths beneath this root. These files are not content packages and can follow a separate retention policy.</p>
+<h2><strong>14. Scan Data Flow</strong></h2>
+<pre><code class="language-text">Workspace
+  ↓
+Asset Registry Query
+  ↓
+Ignored-Folder Filtering
+  ↓
+Technical-Type Detection
+  ↓
+Classification and Metadata Inspection
+  ↓
+Validation Diagnostics
+  ↓
+Readiness Evaluation
+  ↓
+Dashboard / Inspector / Issues / Prepare / Report / Snapshot
+</code></pre>
+<p>Lightweight registry data is preferred. Full asset loading occurs only where technical inspection requires it.</p>
+<h2><strong>15. Preparation Data Flow</strong></h2>
+<pre><code class="language-text">Current Scan
+  ↓
+Policy and Conflict Checks
+  ↓
+Read-Only Action Plan
+  ↓
+Mode and Row Selection
+  ↓
+Exact-Change Preview
+  ↓
+User Confirmation
+  ↓
+Per-Asset Editor Operation
+  ↓
+Verification and Save
+  ↓
+Result, Audit Entry, and Pack Refresh
+</code></pre>
+<h2><strong>16. Logging</strong></h2>
+<p>Runtime messages use the NEXFORGE log category and are available in Unreal Output Log. Operational history is also written through the audit service. When diagnosing a batch, use both the row failure message and related log lines.</p>
+<h2><strong>17. Extensibility Boundaries</strong></h2>
+<p>The separation between Core, Validation, and Editor keeps taxonomy, rules, scoring, and user interface responsibilities distinct. New technical types can extend detection and records; new rules can extend diagnostics; new preparation operations must define risk, fixability, preview data, execution preconditions, verification, save behavior, and Undo visibility.</p>
+<p>An extension should never infer execution permission from a diagnostic alone. It must remain within the existing plan, selection, preview, and confirmation model.</p>
+<h2><strong>18. Package Verification Checklist</strong></h2>
+<ul>
+<li><code>NexForge.uplugin</code> is at the plugin root.</li>
+<li>Three module directories and three <code>.Build.cs</code> files are present.</li>
+<li>Windows Editor binaries are present for the stated engine version.</li>
+<li>Config, Content, Documentation, Resources, and Source are present.</li>
+<li>No Intermediate or Saved directory is included in the plugin package.</li>
+<li>No nested archive is included inside the plugin root.</li>
+<li>Documentation version matches the descriptor version.</li>
+<li>The plugin loads, appears under Tools, opens its dockable tab, and completes a representative pack scan.</li>
+</ul>
+<h2><strong>19. Documentation Index</strong></h2>
+<p>Return to the <a href="#manual-top">Documentation Library</a> or the root <a href="#manual-top">Product Overview</a>.</p>
+</section>
+<section class="chapter" id="chapter-12" data-title="Changelog"><h1><strong>NEXFORGE Changelog</strong></h1>
+<p>This changelog explains not only what changed, but also the purpose of each addition and the practical value it provides during asset-pack preparation.</p>
+<h2><strong>Version 1.0.0 — Initial Commercial Release</strong></h2>
+<h3><strong>Unified Editor Workspace</strong></h3>
+<p><strong>What was added:</strong> A dockable NEXFORGE window with Dashboard, Pack Inspector, Prepare, Issues, Snapshots, Report, and Settings pages.</p>
+<p><strong>What it does:</strong> The window centralizes pack selection, analysis, remediation planning, validation, historical comparison, and export tasks without requiring separate Editor tools.</p>
+<p><strong>Why it matters:</strong> Large packs create coordination problems when information is distributed across the Content Browser, individual asset editors, project settings, and external notes. The unified workspace keeps the active pack and its state visible throughout the workflow.</p>
+<h3><strong>Pack Workspace</strong></h3>
+<p><strong>What was added:</strong> A persistent workspace definition containing a descriptive pack name and a root folder under <code>/Game</code>.</p>
+<p><strong>What it does:</strong> Every scan and pack-level view is limited to the selected root and its descendants. The workspace can be changed when the user needs to inspect another pack in the same project.</p>
+<p><strong>Why it matters:</strong> Pack-scoped operation prevents unrelated project content from diluting totals, generating irrelevant findings, or being included in a preparation plan.</p>
+<h3><strong>Pack Scanner and Dashboard Metrics</strong></h3>
+<p><strong>What was added:</strong> Registry-first asset discovery, supported-asset inspection, progress reporting, cancellation where safe, scan duration, totals, technical counts, and status summaries.</p>
+<p><strong>What it does:</strong> The scanner inventories the pack and gathers the data required by inspection and validation. The Dashboard summarizes the current result as total assets, inspected assets, Ready, Warning, Error, geometry volume, textures, and readiness.</p>
+<p><strong>Why it matters:</strong> Environment packs frequently contain hundreds of objects. A registry-first approach reduces unnecessary asset loading, while summary metrics provide an immediate understanding of pack scale and preparation quality.</p>
+<h3><strong>Professional Pack Inspector</strong></h3>
+<p><strong>What was added:</strong> A sortable, searchable, filterable table with asset identity, classification, path, geometry, materials, collision, LOD, Nanite, dimensions, naming, and status information.</p>
+<p><strong>What it does:</strong> Users can isolate non-ready assets, naming problems, missing technical data, Nanite states, or unclassified items without opening every asset manually.</p>
+<p><strong>Why it matters:</strong> Dense comparison is substantially faster than inspecting meshes one by one, especially when the same rule affects many assets.</p>
+<h3><strong>Detailed Asset Inspection</strong></h3>
+<p><strong>What was added:</strong> A dedicated mesh detail view with thumbnail, geometry metrics, UV data, dimensions, material slots, referenced textures, texture properties, collision information, LOD data, Nanite state, classification evidence, and validation diagnostics.</p>
+<p><strong>What it does:</strong> Double-clicking a supported mesh opens a consolidated technical record. The page connects summary status to the underlying measurements and references that caused it.</p>
+<p><strong>Why it matters:</strong> A Warning or Error is useful only when the user can understand the affected data. The detail view reduces context switching and makes technical review traceable.</p>
+<h3><strong>Extensible Deterministic Classification</strong></h3>
+<p><strong>What was added:</strong> Classification domains, categories, technical types, roles, configurable keyword families, match evidence, ambiguity reporting, and persistent manual category overrides.</p>
+<p><strong>What it does:</strong> The classifier evaluates normalized asset names and package paths using explicit rules. It reports the winning keyword and source, flags ties, and preserves user corrections.</p>
+<p><strong>Why it matters:</strong> Different studios use different naming vocabularies. A transparent rule system is predictable, reviewable, and adjustable without changing plugin code.</p>
+<h3><strong>Validation Profiles and Exact Diagnostics</strong></h3>
+<p><strong>What was added:</strong> Asset-specific validation records and diagnostics containing a rule identifier, severity, problem, detected value, expected value, suggested solution, and fixability classification.</p>
+<p><strong>What it does:</strong> Validation converts raw metadata into actionable findings. Supported technical types are evaluated against the configured expectations that apply to them.</p>
+<p><strong>Why it matters:</strong> Generic warnings provide little direction. Exact diagnostics tell the user why a result occurred and what must change before the rule can pass.</p>
+<h3><strong>Three Preparation Modes</strong></h3>
+<p><strong>What was added:</strong> Analyze Only, Guided Preparation, and Prepare All Safe Fixes.</p>
+<p><strong>What it does:</strong> Analyze Only prevents execution. Guided Preparation requires the user to select rows. Prepare All Safe Fixes preselects only conflict-free actions marked Safe while leaving contextual or manual decisions unselected.</p>
+<p><strong>Why it matters:</strong> Teams need different levels of assistance without losing control. The modes make the level of automation explicit and keep higher-risk decisions visible.</p>
+<h3><strong>Naming Preparation</strong></h3>
+<p><strong>What was added:</strong> Configurable prefixes for supported asset types, clean proposed names, duplicate-target detection, preview, confirmation, and individual execution results.</p>
+<p><strong>What it does:</strong> The plan identifies convention mismatches and proposes a corrected asset name. If the target object path already exists or conflicts with another planned target, execution is blocked for that row.</p>
+<p><strong>Why it matters:</strong> Consistent naming improves search, handoff, and long-term maintenance, while collision checks prevent a batch operation from silently creating ambiguous results.</p>
+<h3><strong>Organization Preview</strong></h3>
+<p><strong>What was added:</strong> Configurable destination folders and a current-path-to-proposed-path comparison for supported asset classes.</p>
+<p><strong>What it does:</strong> NEXFORGE can plan moves into pack-relative folders such as Meshes, Materials, Textures, Blueprints, and Maps. Moves remain Review Required and are never performed by scanning or plan construction.</p>
+<p><strong>Why it matters:</strong> Folder changes can affect references, collaboration, and source control. Previewing each move preserves user oversight while still removing the manual effort of calculating destinations.</p>
+<h3><strong>Nanite Controls</strong></h3>
+<p><strong>What was added:</strong> Visibility of the current Nanite state plus explicit Enable Nanite and Disable Nanite preparation actions.</p>
+<p><strong>What it does:</strong> NEXFORGE exposes both directions as contextual operations. It does not infer that every mesh should use the same state.</p>
+<p><strong>Why it matters:</strong> Nanite suitability depends on project goals and asset use. The plugin accelerates consistent application after the user has made that decision.</p>
+<h3><strong>Simple Collision Generation</strong></h3>
+<p><strong>What was added:</strong> Detection of missing collision and controlled generation of a configured simple collision shape.</p>
+<p><strong>What it does:</strong> A collision action is offered only when simple collision is absent. If collision exists at execution time, the action is skipped instead of replacing it.</p>
+<p><strong>Why it matters:</strong> Collision is gameplay-sensitive. The operation is useful for broad preparation while preserving existing authored work and requiring contextual review.</p>
+<h3><strong>Controlled LOD Generation</strong></h3>
+<p><strong>What was added:</strong> LOD-count inspection, a configurable target count, a reduction preset, execution constraints, preview, and result reporting.</p>
+<p><strong>What it does:</strong> The plan can propose LOD generation for an eligible Static Mesh below policy. It refuses unsupported starting states rather than overwriting a developed LOD chain.</p>
+<p><strong>Why it matters:</strong> LOD creation affects visual quality and performance. Explicit targets and guarded execution make the action repeatable without hiding its visual implications.</p>
+<h3><strong>Issue Fixer</strong></h3>
+<p><strong>What was added:</strong> Issue rows with fixability, operation, risk, Undo visibility, selection controls, exact-change review, and batch execution.</p>
+<p><strong>What it does:</strong> Users can select all eligible fixes or choose individual items. Manual-only findings remain informative and cannot be executed as automatic corrections.</p>
+<p><strong>Why it matters:</strong> The panel distinguishes a problem that can be handled mechanically from one that requires artistic or project-specific judgment.</p>
+<h3><strong>Immediate Post-Operation Refresh</strong></h3>
+<p><strong>What was added:</strong> Successful actions save through Editor services and refresh scan, issue, readiness, and preparation state immediately.</p>
+<p><strong>What it does:</strong> After a confirmed operation, NEXFORGE re-evaluates affected state so the workspace reflects the saved result without requiring the user to manually rebuild the scan.</p>
+<p><strong>Why it matters:</strong> Real-time feedback prevents stale rows from undermining trust and makes sequential cleanup work faster.</p>
+<h3><strong>Partial-Failure Handling and Detailed Results</strong></h3>
+<p><strong>What was added:</strong> Per-action Succeeded, Failed, Skipped, and Cancelled results, explanatory failure messages, progress reporting, and operational logging.</p>
+<p><strong>What it does:</strong> A failure on one asset does not become a silent success for the batch. The summary reports counts and each affected row retains its outcome.</p>
+<p><strong>Why it matters:</strong> Large batches can encounter locked files, invalid references, unavailable subsystems, or source-control restrictions. Individual results make the final state auditable.</p>
+<h3><strong>Pack Readiness System</strong></h3>
+<p><strong>What was added:</strong> Naming, Materials, Collision, LOD, Organization, and Validation pillars with configurable weights and a deterministic overall percentage.</p>
+<p><strong>What it does:</strong> Each pillar is calculated from passed checks divided by applicable checks. The overall score is the weighted average of applicable pillars only.</p>
+<p><strong>Why it matters:</strong> A single status count cannot show where a pack is strong or weak. Pillars make the remaining preparation work measurable and comparable over time.</p>
+<h3><strong>CSV and JSON Reports</strong></h3>
+<p><strong>What was added:</strong> Structured exports containing pack identity, totals, readiness, pillar results, remaining issues, and detailed diagnostics.</p>
+<p><strong>What it does:</strong> Reports are written under the project Saved directory and can be opened through the Report page.</p>
+<p><strong>Why it matters:</strong> Structured files support handoff, review, archiving, and further processing without requiring screenshots or manual transcription.</p>
+<h3><strong>Pack Snapshots and Comparison</strong></h3>
+<p><strong>What was added:</strong> Timestamped snapshots and comparison results for new, removed, and reliably detectable modified assets, together with new and resolved issues.</p>
+<p><strong>What it does:</strong> A snapshot stores the pack state at a specific scan. A later comparison matches assets and diagnostic identities to summarize change.</p>
+<p><strong>Why it matters:</strong> Pack preparation is iterative. Comparison shows progress, exposes regressions, and helps teams understand what changed between review points.</p>
+<h3><strong>Audit History</strong></h3>
+<p><strong>What was added:</strong> Timestamped records for significant scans, plans, confirmed operations, reports, snapshots, comparisons, and exports, plus CSV export.</p>
+<p><strong>What it does:</strong> Audit entries store the operation context and result inside the project Saved directory.</p>
+<p><strong>Why it matters:</strong> A local history helps users reconstruct what happened during a long cleanup session and identify the operation associated with a change.</p>
+<h3><strong>Configurable Settings</strong></h3>
+<p><strong>What was added:</strong> Settings for naming, category vocabulary, organization folders, validation requirements, severity, readiness weights, collision shape, LOD targets, and ignored folders.</p>
+<p><strong>What it does:</strong> Defaults are supplied with the plugin and can be adapted for a project. Settings that affect classification or validation are applied on a subsequent scan.</p>
+<p><strong>Why it matters:</strong> Asset standards vary by project. Configuration makes NEXFORGE a reusable preparation system instead of forcing one convention on every pack.</p>
+<h3><strong>Automated Regression Coverage</strong></h3>
+<p><strong>What was added:</strong> Editor automation coverage for workspace handling, scanning, classification, validation, readiness, preparation planning and execution, reports, snapshots, settings, audit history, and transaction-supported mesh actions.</p>
+<p><strong>What it does:</strong> Tests exercise deterministic rules and critical safety behavior during development and package verification.</p>
+<p><strong>Why it matters:</strong> Batch asset operations demand predictable behavior. Regression coverage reduces the chance that later maintenance changes break a validated workflow.</p>
+</section></article>
+    </main>
+  </div>
+  <a class="top" href="#manual-top" aria-label="Back to top">↑</a>
+  <script>
+    const links=[...document.querySelectorAll('nav a')];
+    const sections=[...document.querySelectorAll('.chapter')];
+    const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}}},{rootMargin:'-15% 0px -70% 0px'});
+    sections.forEach(section=>observer.observe(section));
+  </script>
+</body>
+</html>
