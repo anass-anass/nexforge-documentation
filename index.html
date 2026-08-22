@@ -107,7 +107,7 @@
 <li>Close Unreal Editor before copying the plugin.</li>
 <li>Create a <code>Plugins</code> directory beside the project’s <code>.uproject</code> file if it does not exist.</li>
 <li>Copy the entire <code>NexForge</code> directory to <code>YourProject/Plugins/NexForge/</code>.</li>
-<li>Verify that <code>NexForge.uplugin</code>, <code>Binaries</code>, <code>Config</code>, <code>Content</code>, <code>Documentation</code>, <code>Resources</code>, and <code>Source</code> remain directly beneath the <code>NexForge</code> folder.</li>
+<li>Verify that <code>NexForge.uplugin</code>, <code>Config</code>, <code>Documentation</code>, <code>Resources</code>, and <code>Source</code> remain directly beneath the <code>NexForge</code> folder.</li>
 <li>Open the project, enable the plugin, and restart the Editor if requested.</li>
 </ol>
 <p>Do not place a project inside the plugin folder. The plugin belongs either to an engine installation or to the project’s <code>Plugins</code> directory.</p>
@@ -1226,7 +1226,7 @@ Maps/
 <ol>
 <li>Close Unreal Editor.</li>
 <li>Confirm the descriptor path is exactly <code>YourProject/Plugins/NexForge/NexForge.uplugin</code> for project installation.</li>
-<li>Confirm <code>Binaries</code>, <code>Config</code>, <code>Content</code>, <code>Documentation</code>, <code>Resources</code>, and <code>Source</code> are directly beneath <code>NexForge</code>.</li>
+<li>Confirm <code>Config</code>, <code>Documentation</code>, <code>Resources</code>, and <code>Source</code> are directly beneath <code>NexForge</code>.</li>
 <li>Confirm the package version matches Unreal Engine 5.8 Windows 64-bit Editor.</li>
 <li>Reopen the project and search for <strong>NEXFORGE</strong> under <strong>Edit → Plugins</strong>.</li>
 </ol>
@@ -1352,8 +1352,9 @@ Maps/
 <p>Confirm the project Saved directory is writable and disk space is available. Review the exact export path and error in the Output Log. Close another application if it has locked an existing report file, then export again.</p>
 <h2><strong>23. Where to Find Logs</strong></h2>
 <p>Open <strong>Window → Developer Tools → Output Log</strong> and filter for <code>NexForge</code>. Project session logs are also stored through Unreal’s normal project log location. Audit history is available from the NEXFORGE interface and can be exported to CSV.</p>
-<h2><strong>24. Information to Collect for Support</strong></h2>
-<p>Provide:</p>
+<h2 id="support"><strong>24. Private Customer Support</strong></h2>
+<p>For installation assistance, compatibility questions, reproducible bug reports, or other technical support, contact Rifteverse 3D Studios privately at <a href="mailto:anasshalouani34@gmail.com"><strong>anasshalouani34@gmail.com</strong></a>. Support requests are handled privately and are not published as public issue tickets.</p>
+<p>Include:</p>
 <ul>
 <li>NEXFORGE version;</li>
 <li>Unreal Engine version and platform;</li>
@@ -1366,7 +1367,7 @@ Maps/
 <li>relevant NEXFORGE Output Log lines;</li>
 <li>reproducible steps on a minimal folder when possible.</li>
 </ul>
-<p>Do not send proprietary asset files unless the support process explicitly requires and authorizes them.</p>
+<p>Do not send complete commercial projects, proprietary asset files, license information, personal data, or other confidential material unless the support process explicitly requires and authorizes it.</p>
 <h2><strong>25. Next Step</strong></h2>
 <p>Continue with <a href="#chapter-11">Technical Reference</a>.</p>
 </section>
@@ -1404,8 +1405,8 @@ Maps/
 <td>Editor Code Plugin</td>
 </tr>
 <tr>
-<td>Content support</td>
-<td>Enabled</td>
+<td>Content assets included</td>
+<td>None in version 1.0.0</td>
 </tr>
 <tr>
 <td>Runtime modules</td>
@@ -1414,20 +1415,17 @@ Maps/
 </tbody></table>
 <h2><strong>2. Plugin Directory Layout</strong></h2>
 <pre><code class="language-text">NexForge/
-├── Binaries/
 ├── Config/
-├── Content/
 ├── Documentation/
 ├── Resources/
 ├── Source/
 │   ├── NexForgeCore/
 │   ├── NexForgeEditor/
 │   └── NexForgeValidation/
-├── CHANGELOG.md
-├── README.md
 └── NexForge.uplugin
 </code></pre>
 <p>The folder containing <code>NexForge.uplugin</code> is the plugin root. Do not add an additional wrapper directory inside <code>YourProject/Plugins/NexForge</code>.</p>
+<p>The Fab source submission intentionally excludes locally generated <code>Binaries</code>, <code>Build</code>, <code>Intermediate</code>, and <code>Saved</code> directories. Compatible Editor binaries are produced by the applicable Unreal Engine build and distribution process; they are not represented as source files in this submission archive.</p>
 <h2><strong>3. Module Responsibilities</strong></h2>
 <h3><strong>3.1 NexForgeCore</strong></h3>
 <p><strong>Type:</strong> Editor<br><strong>Loading phase:</strong> Default</p>
@@ -1664,9 +1662,8 @@ Result, Audit Entry, and Pack Refresh
 <ul>
 <li><code>NexForge.uplugin</code> is at the plugin root.</li>
 <li>Three module directories and three <code>.Build.cs</code> files are present.</li>
-<li>Windows Editor binaries are present for the stated engine version.</li>
-<li>Config, Content, Documentation, Resources, and Source are present.</li>
-<li>No Intermediate or Saved directory is included in the plugin package.</li>
+<li>Config, Documentation, Resources, and Source are present.</li>
+<li>No locally generated Binaries, Build, Intermediate, or Saved directory is included in the Fab source submission.</li>
 <li>No nested archive is included inside the plugin root.</li>
 <li>Documentation version matches the descriptor version.</li>
 <li>The plugin loads, appears under Tools, opens its dockable tab, and completes a representative pack scan.</li>
